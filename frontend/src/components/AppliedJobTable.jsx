@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux'
 
 const AppliedJobTable = () => {
     const {allAppliedJobs} = useSelector(store=>store.job);
+    console.log(allAppliedJobs);
     return (
         <div>
             <Table>
@@ -19,7 +20,7 @@ const AppliedJobTable = () => {
                 </TableHeader>
                 <TableBody>
                     {
-                        allAppliedJobs.length <= 0 ? <span>You haven't applied any job yet.</span> : allAppliedJobs.map((appliedJob) => (
+                    allAppliedJobs.length <= 0 ? <span>You haven't applied any job yet.</span> : allAppliedJobs.map((appliedJob) => (
                             <TableRow key={appliedJob._id}>
                                 <TableCell>{appliedJob?.createdAt?.split("T")[0]}</TableCell>
                                 <TableCell>{appliedJob.job?.title}</TableCell>
@@ -28,6 +29,16 @@ const AppliedJobTable = () => {
                             </TableRow>
                         ))
                     }
+                    {/* {
+                [1,2,3,4].map((item,index)=>(
+                    <TableRow key={index}>
+                        <TableCell className="font-medium">9-12-2024</TableCell>
+                        <TableCell>Frontend Developer</TableCell>
+                        <TableCell>Google</TableCell>
+                        <TableCell className="text-right"><Badge>Selected</Badge></TableCell>
+                    </TableRow>
+                ))
+                }    */}
                 </TableBody>
             </Table>
         </div>

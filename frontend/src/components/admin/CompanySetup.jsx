@@ -30,7 +30,7 @@ const CompanySetup = () => {
     }
 
     const changeFileHandler = (e) => {
-        const file = e.target.files?.[0];
+        const file = e.target.file?.[0];
         setInput({ ...input, file });
     }
 
@@ -46,7 +46,7 @@ const CompanySetup = () => {
         }
         try {
             setLoading(true);
-            const res = await axios.put(`${COMPANY_API_END_POINT}/update/${params.id}`, formData, {
+            const res = await axios.post(`${COMPANY_API_END_POINT}/update/${params.id}`, formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data'
                 },
