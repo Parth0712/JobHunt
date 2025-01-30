@@ -1,26 +1,41 @@
-import React from 'react'
-import { Button } from './ui/button'
-import { Bookmark } from 'lucide-react'
-import { Avatar, AvatarImage } from './ui/avatar'
-import { Badge } from './ui/badge'
-import { useNavigate } from 'react-router-dom'
+import React, { useState } from 'react';
+import { Button } from './ui/button';
+import { Bookmark } from 'lucide-react';
+import { Avatar, AvatarImage } from './ui/avatar';
+import { Badge } from './ui/badge';
+import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { setSaveJob } from '../redux/jobSlice';
+import { toast } from 'sonner';
 
-const Job = ({job}) => {
+const Job = ({ job }) => {
     const navigate = useNavigate();
-    // const jobId = "lsekdhjgdsnfvsdkjf";
+    const dispatch = useDispatch();
+    const savedJobs = useSelector((state) => state.job.savedjob) || [];
 
     const daysAgoFunction = (mongodbTime) => {
         const createdAt = new Date(mongodbTime);
         const currentTime = new Date();
         const timeDifference = currentTime - createdAt;
-        return Math.floor(timeDifference/(1000*24*60*60));
-    }
-    
+        return Math.floor(timeDifference / (1000 * 24 * 60 * 60));
+    };
+
+    const handleSaveLater = () => {
+        if (!savedJobs.some(savedJob => savedJob._id === job._id)) {
+            const updatedSavedJobs = [...savedJobs, job];
+            // console.log(updatedSavedJobs);
+            dispatch(setSaveJob(updatedSavedJobs));
+            toast.success("Job Saved Successfully");
+        } else {
+            toast.error("Job already saved!");
+        }
+    };
+
     return (
         <div className='p-5 rounded-md shadow-xl bg-white border border-gray-100'>
             <div className='flex items-center justify-between'>
                 <p className='text-sm text-gray-500'>{daysAgoFunction(job?.createdAt) === 0 ? "Today" : `${daysAgoFunction(job?.createdAt)} days ago`}</p>
-                <Button variant="outline" className="rounded-full" size="icon"><Bookmark /></Button>
+                <Button variant="outline" onClick={handleSaveLater} className="rounded-full " size="icon"><Bookmark /></Button>
             </div>
 
             <div className='flex items-center gap-2 my-2'>
@@ -40,16 +55,22 @@ const Job = ({job}) => {
                 <p className='text-sm text-gray-600'>{job?.description}</p>
             </div>
             <div className='flex items-center gap-2 mt-4'>
-                <Badge className={'text-blue-700 font-bold'} variant="ghost">{job?.position} Positions</Badge>
-                <Badge className={'text-[#F83002] font-bold'} variant="ghost">{job?.jobType}</Badge>
+                <Badge className={'text-[#EB5A3C]  font-bold'} variant="ghost">{job?.position} Positions</Badge>
+                <Badge className={'text-[#DF9755] font-bold'} variant="ghost">{job?.jobType}</Badge>
                 <Badge className={'text-[#7209b7] font-bold'} variant="ghost">{job?.salary}LPA</Badge>
             </div>
             <div className='flex items-center gap-4 mt-4'>
-                <Button onClick={()=> navigate(`/description/${job?._id}`)} variant="outline">Details</Button>
-                <Button className="bg-[#7209b7]">Save For Later</Button>
+                <Button onClick={() => navigate(`/description/${job?._id}`)} variant="outline">Details</Button>
+                {
+                    savedJobs.some(savedJob => savedJob._id === job._id) ? (
+                        <Button className="bg-[#DF9755]">Saved</Button>
+                    ) : (
+                        <Button className="bg-[#EB5A3C]" onClick={handleSaveLater} >Save For Later</Button>
+                    )
+                }
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default Job
+export default Job;
