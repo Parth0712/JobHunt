@@ -15,6 +15,7 @@ import PostJob from './components/admin/PostJob'
 import Applicants from './components/admin/Applicants'
 import ProtectedRoute from './components/admin/ProtectedRoute'
 import SaveLater from './components/SaveLater'
+import JobSetup from './components/admin/JobSetup'
 
 
 const appRouter = createBrowserRouter([
@@ -62,6 +63,10 @@ const appRouter = createBrowserRouter([
   {
     path:"/admin/companies/:id",
     element:<ProtectedRoute><CompanySetup/></ProtectedRoute> 
+  },
+  {
+    path:"/admin/jobs/:id",
+    element:<ProtectedRoute><JobSetup/></ProtectedRoute> 
   },
   {
     path:"/admin/jobs",

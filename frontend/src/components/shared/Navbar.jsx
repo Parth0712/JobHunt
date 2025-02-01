@@ -77,7 +77,7 @@ const Navbar = () => {
                 <Button variant="outline">Login</Button>
               </Link>
               <Link to="/signup">
-                <Button className="bg-[#6A38C2] hover:bg-[#5b30a6]">
+                <Button className="bg-[#F83002] hover:bg-[#DF9755]">
                   Signup
                 </Button>
               </Link>
@@ -110,20 +110,25 @@ const Navbar = () => {
                   </div>
                   <div className="flex flex-col my-2 text-gray-600">
                     {user && user.role === "student" && (
-                      <div className="flex w-fit items-center gap-2 cursor-pointer">
-                        <User2 />
-                        <Button variant="link">
-                          {" "}
-                          <Link to="/profile">View Profile</Link>
-                        </Button>
-                      </div>
+                      <>
+                        <div className="flex w-fit items-center gap-2 cursor-pointer">
+                          <User2 />
+                          <Button variant="link">
+                            {" "}
+                            <Link to="/profile">View Profile</Link>
+                          </Button>
+                        </div>
+                        <div className="flex w-fit items-center gap-2 cursor-pointer">
+                          <FolderOpenDotIcon />
+                          <Button variant="link">
+                            <Link to="/saveLater">Saved Jobs</Link>
+                          </Button>
+                        </div>
+                      </>
                     )}
-                    <div className="flex w-fit items-center gap-2 cursor-pointer">
-                      <FolderOpenDotIcon/>
-                      <Button variant="link">
-                        <Link to="/saveLater">Saved Jobs</Link>
-                      </Button>
-                    </div>
+                    {/* <div className="flex w-fit items-center gap-2 cursor-pointer">
+                     
+                    </div> */}
                     <div className="flex w-fit items-center gap-2 cursor-pointer">
                       <LogOut />
                       <Button onClick={logoutHandler} variant="link">
