@@ -29,10 +29,10 @@ const CompanySetup = () => {
     setInput({ ...input, [e.target.name]: e.target.value });
   };
 
-  const changeFileHandler = (e) => {
-    const file = e.target.file?.[0];
-    setInput({ ...input, file });
-  };
+    const changeFileHandler = (e) => {
+        const file = e.target.files?.[0];
+        setInput({ ...input, file });
+    }
 
   const submitHandler = async (e) => {
     e.preventDefault();

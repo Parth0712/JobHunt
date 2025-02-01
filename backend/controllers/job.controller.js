@@ -101,3 +101,25 @@ export const getAdminJobs = async (req, res) => {
         console.log(error);
     }
 }
+
+export const deleteJobById = async (req, res) => {
+    try {
+        const jobId = req.params.id;
+        const job = await Job.findByIdAndDelete(jobId);
+
+        if(!job) {
+            return res.status(400).json({
+                message: "Unable to delete Job.",
+                success: false
+            })
+        }
+
+        return res.status(200).json({
+            message: "Job deleted SuccessFully",
+            success: true
+        })
+    } catch(error) {
+        console.log(error);
+        
+    }
+}

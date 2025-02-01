@@ -79,7 +79,7 @@ export const updateCompany = async (req, res) => {
         const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
         const logo = cloudResponse.secure_url;
     
-        const updateData = { name, description, website, location, logo };
+        const updateData = { name, description, website, location, logo};
 
         const company = await Company.findByIdAndUpdate(req.params.id, updateData, { new: true });
 
@@ -92,6 +92,29 @@ export const updateCompany = async (req, res) => {
         return res.status(200).json({
             message:"Company information updated.",
             success:true
+        })
+
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+export const deleteCompanyById = async (req, res) => {
+    try {
+        const companyId = req.params.id;
+
+        const company = await Company.findByIdAndDelete(companyId);
+
+        if(!company) {
+            return res.status(400).json({
+                message: "Unable to delete Company.",
+                succees: false
+            })
+        }
+
+        return res.status(200).json({
+            message: "Company Deleted Successfully.",
+            success: true
         })
 
     } catch (error) {
