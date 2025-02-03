@@ -105,6 +105,7 @@ export const getAdminJobs = async (req, res) => {
 export const deleteJobById = async (req, res) => {
     try {
         const jobId = req.params.id;
+        console.log(jobId);
         const job = await Job.findByIdAndDelete(jobId);
 
         if(!job) {
