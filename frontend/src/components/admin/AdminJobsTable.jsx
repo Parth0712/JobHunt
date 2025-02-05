@@ -30,7 +30,7 @@ const AdminJobsTable = () => {
     const handleDelete = async (jobId) => {
         console.log(jobId);
         try {
-            let res = await axios.delete(`${JOB_API_END_POINT}/delete/${jobId}`, {
+            let res = await axios.get(`${JOB_API_END_POINT}/delete/${jobId}`, {
                 headers:{
                 'Content-Type':'application/json'
             },

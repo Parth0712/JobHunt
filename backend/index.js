@@ -18,11 +18,24 @@ app.use(express.urlencoded({extended:true}));
 app.use(cookieParser());
 const corsOptions = {
     origin:'http://localhost:5173',
-    methods: ['GET', 'POST', 'PUT', 'DELETE'], // Allow DELETE method
-    credentials:true
+    methods: ['GET', 'POST', 'PUT'], // Allow DELETE method
+    credentials:true,
+    exposedHeaders: ['set-cookie']
 }
 
+    // const corsOptions = {
+    //     origin: "http://localhost:5173",
+    //     credentials: true,
+    //     exposedHeaders: ['set-cookie']
+    // }
+
 app.use(cors(corsOptions));
+app.use((req, res, next) => { 
+    res.setHeader('Access-Control-Allow-Origin', 'http://localhost:5173'); 
+    res.setHeader('Access-Control-Allow-Credentials', 'true'); 
+    res.setHeader("Access-Control-Expose-Headers", "true");
+    next(); 
+});
 
 const PORT = process.env.PORT || 3000;
 

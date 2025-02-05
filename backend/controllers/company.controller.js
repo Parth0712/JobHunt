@@ -113,7 +113,7 @@ export const deleteCompanyById = async (req, res) => {
         }
 
         return res.status(200).json({
-            message: "Company Deleted Successfully.",
+            message: "Company deleted.",
             success: true
         })
 

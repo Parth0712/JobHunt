@@ -102,6 +102,42 @@ export const getAdminJobs = async (req, res) => {
     }
 }
 
+export const updateJob = async (req, res) => {
+    try {
+        const jobId = req.params.id;
+        const { title, description, requirements, salary, location, jobType, experience, position } = req.body;
+        console.log(jobId, title, description, requirements, salary, location, jobType, experience, position);
+        
+        if (!title || !description || !requirements || !salary || !location || !jobType || !experience || !position) {
+            return res.status(400).json({
+                message: "Something is missing.",
+                success: false
+            })
+        };
+
+        const updateData = {title, description, requirements, salary, location, jobType, experience, position};
+
+        const job = await Job.findByIdAndUpdate(jobId, updateData)
+        // const job = false
+
+        if (!job) {
+            return res.status(404).json({
+                message: "Job not found.",
+                jobId,
+                updateData,
+                success: false
+            })
+        }
+        return res.status(200).json({
+            message:"Job updated.",
+            success:true
+        })
+        
+    } catch (error) {
+        
+    }
+}
+
 export const deleteJobById = async (req, res) => {
     try {
         const jobId = req.params.id;
@@ -116,7 +152,7 @@ export const deleteJobById = async (req, res) => {
         }
 
         return res.status(200).json({
-            message: "Job deleted SuccessFully",
+            message: "Job deleted.",
             success: true
         })
     } catch(error) {

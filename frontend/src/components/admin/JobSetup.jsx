@@ -15,7 +15,7 @@ import {
 import axios from "axios";
 import { JOB_API_END_POINT } from "@/utils/constant";
 import { toast } from "sonner";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { ArrowLeft, Loader2 } from "lucide-react";
 
 const PostJob = () => {
@@ -32,6 +32,7 @@ const PostJob = () => {
   });
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { singleJob } = useSelector((store) => store.job);
 
@@ -60,11 +61,12 @@ const PostJob = () => {
   //   setInput({ ...input, companyId: selectedCompany._id });
   // };
 
-  const submitHandler = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const jobId = singleJob._id
     try {
       setLoading(true);
-      const res = await axios.post(`${JOB_API_END_POINT}/post`, input, {
+      const res = await axios.post(`${JOB_API_END_POINT}/update/${jobId}`, input, {
         headers: {
           "Content-Type": "application/json",
         },
@@ -79,14 +81,14 @@ const PostJob = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }
 
   return (
     <div>
       <Navbar />
       <div className="flex items-center justify-center w-screen my-5">
         <form
-          onSubmit={submitHandler}
+          onSubmit={handleSubmit}
           className="p-8 max-w-4xl border border-gray-200 shadow-lg rounded-md"
         >
           <Button
