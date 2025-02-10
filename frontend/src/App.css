@@ -1,0 +1,16 @@
+.text-stroke {
+    -webkit-text-stroke: 2px black; 
+    color: transparent; 
+  }
+  
+  .text-stroke-2 {
+    -webkit-text-stroke-width: 2px;
+  }
+  
+  .text-stroke-black {
+    -webkit-text-stroke-color: rgb(214, 214, 214);
+  }
+
+  html{
+    background-color: black;
+  }

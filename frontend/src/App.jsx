@@ -1,9 +1,7 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import Navbar from './components/shared/Navbar'
 import Login from './components/auth/Login'
 import Signup from './components/auth/Signup'
 import Home from './components/Home'
-import Jobs from './components/Jobs'
 import Browse from './components/Browse'
 import Profile from './components/Profile'
 import JobDescription from './components/JobDescription'
@@ -16,6 +14,7 @@ import Applicants from './components/admin/Applicants'
 import ProtectedRoute from './components/admin/ProtectedRoute'
 import SaveLater from './components/SaveLater'
 import JobSetup from './components/admin/JobSetup'
+import { Jobs } from './components/Jobs'
 
 
 const appRouter = createBrowserRouter([
@@ -33,6 +32,7 @@ const appRouter = createBrowserRouter([
   },
   {
     path: "/jobs",
+    // element: <SidebarDemo />
     element: <Jobs />
   },
   {

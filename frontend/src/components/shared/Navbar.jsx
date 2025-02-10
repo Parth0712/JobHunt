@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button } from "../ui/button";
 import { Avatar, AvatarImage } from "../ui/avatar";
@@ -13,6 +13,7 @@ import { motion } from "framer-motion";
 
 const Navbar = () => {
   const { user } = useSelector((store) => store.auth);
+  const [open, setOpen] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -32,8 +33,8 @@ const Navbar = () => {
     }
   };
   return (
-    <div className="bg-white border-b border-gray-200 shadow-md ">
-      <div className="flex items-center justify-between mx-auto max-w-7xl h-16">
+    <div className="bg-neutral-950 fixed top-5 inset-x-0 max-w-4xl mx-auto z-50 rounded-full overflow-hidden border border-white/[0.2] shadow-xl">
+      <div className="flex items-center justify-between mx-auto max-w-7xl h-16 px-10">
         <motion.div
           initial={{ opacity: 0, y: 100 }}
           animate={{ opacity: 1, y: 0 }}
@@ -41,7 +42,7 @@ const Navbar = () => {
           transition={{ duration: 0.5 }}
         >
           <div>
-            <h1 className="text-2xl font-bold">
+            <h1 className="text-white text-2xl font-bold">
               Job<span className="text-[#F83002]">Portal</span>
             </h1>
           </div>
@@ -59,13 +60,13 @@ const Navbar = () => {
               </>
             ) : (
               <>
-                <li className="hover:border-b-2 border-[#DF9755]">
+                <li className="text-white hover:text-neutral-400">
                   <Link to="/">Home</Link>
                 </li>
-                <li className="hover:border-b-2 border-[#DF9755]">
+                <li className="text-white hover:text-neutral-400">
                   <Link to="/jobs">Jobs</Link>
                 </li>
-                <li className="hover:border-b-2 border-[#DF9755]">
+                <li className=" text-white hover:text-neutral-400">
                   <Link to="/browse">Browse</Link>
                 </li>
               </>
@@ -83,18 +84,25 @@ const Navbar = () => {
               </Link>
             </div>
           ) : (
-            <Popover>
+            <Popover open={open} onOpenChange={setOpen}>
               <PopoverTrigger asChild>
-                <Avatar className="cursor-pointer">
+                <Avatar
+                  className="cursor-pointer w-11 h-11"
+                  onMouseEnter={() => setOpen(true)}
+                >
                   <AvatarImage
                     src={user?.profile?.profilePhoto}
                     alt="@shadcn"
                   />
                 </Avatar>
               </PopoverTrigger>
-              <PopoverContent className="w-80">
+              <PopoverContent
+                className="w-80 bg-neutral-950 text-white relative top-5"
+                onMouseEnter={() => setOpen(true)}
+                onMouseLeave={() => setTimeout(() => setOpen(false), 500)}
+              >
                 <div className="">
-                  <div className="flex gap-2 space-y-2">
+                  <div className="flex gap-2 ">
                     <Avatar className="cursor-pointer">
                       <AvatarImage
                         src={user?.profile?.profilePhoto}
@@ -108,30 +116,30 @@ const Navbar = () => {
                       </p>
                     </div>
                   </div>
-                  <div className="flex flex-col my-2 text-gray-600">
+                  <div className="flex flex-col my-2 text-gray-300">
                     {user && user.role === "student" && (
                       <>
                         <div className="flex w-fit items-center gap-2 cursor-pointer">
                           <User2 />
-                          <Button variant="link">
-                            {" "}
+                          <Button variant="link" className="text-gray-300">
                             <Link to="/profile">View Profile</Link>
                           </Button>
                         </div>
                         <div className="flex w-fit items-center gap-2 cursor-pointer">
                           <FolderOpenDotIcon />
-                          <Button variant="link">
+                          <Button variant="link" className="text-gray-300">
                             <Link to="/saveLater">Saved Jobs</Link>
                           </Button>
                         </div>
                       </>
                     )}
-                    {/* <div className="flex w-fit items-center gap-2 cursor-pointer">
-                     
-                    </div> */}
                     <div className="flex w-fit items-center gap-2 cursor-pointer">
                       <LogOut />
-                      <Button onClick={logoutHandler} variant="link">
+                      <Button
+                        onClick={logoutHandler}
+                        variant="link"
+                        className="text-gray-300"
+                      >
                         Logout
                       </Button>
                     </div>

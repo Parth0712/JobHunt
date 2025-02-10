@@ -28,20 +28,20 @@ const CategoryCarousel = () => {
         initial={{ opacity: 0, y: 100 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 100 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 1.5 }}
       >
             <Carousel className="w-full max-w-md mx-auto my-10">
-                <CarouselContent>
+                <CarouselContent >
                     {
                         category.map((cat, index) => (
-                            <CarouselItem className="md:basis-1/2 lg-basis-1/3 ">
-                                <Button onClick={()=>searchJobHandler(cat)} variant="outline" className="rounded-full">{cat}</Button>
+                            <CarouselItem className=" md:basis-1/2 lg-basis-1/3 ">
+                                <Button onClick={()=>searchJobHandler(cat)} variant="outline" className="rounded-full bg-clip-text text-transparent bg-gradient-to-b from-neutral-200 to-neutral-600 hover:text-white ">{cat}</Button>
                             </CarouselItem>
                         ))
                     }
                 </CarouselContent>
-                <CarouselPrevious />
-                <CarouselNext />
+                <CarouselPrevious className="bg-neutral-700 text-white border-none" />
+                <CarouselNext className="bg-neutral-700 text-white border-none" />
             </Carousel>
             </motion.div>
         </div>
