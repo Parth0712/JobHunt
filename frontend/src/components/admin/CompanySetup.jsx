@@ -79,11 +79,11 @@ const CompanySetup = () => {
   }, [singleCompany]);
 
   return (
-    <div>
+    <div className="bg-black">
       <Navbar />
-      <div className="max-w-xl mx-auto my-10">
-        <form onSubmit={submitHandler}>
-          <div className="flex items-center gap-5 p-8">
+      <div className="max-w-xl border p-10 mt-28 mx-auto my-10">
+        <form className="" onSubmit={submitHandler}>
+          <div className="flex items-center gap-5">
             <Button
               onClick={() => navigate("/admin/companies")}
               variant="outline"
@@ -92,7 +92,7 @@ const CompanySetup = () => {
               <ArrowLeft />
               <span>Back</span>
             </Button>
-            <h1 className="font-bold text-xl">Company Setup</h1>
+            <h1 className="font-bold text-xl text-gray-200">Company Setup</h1>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
@@ -146,7 +146,7 @@ const CompanySetup = () => {
               <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please wait{" "}
             </Button>
           ) : (
-            <Button type="submit" className="w-full my-4">
+            <Button type="submit" className="w-full my-4 bg-blue-500">
               Update
             </Button>
           )}

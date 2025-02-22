@@ -47,14 +47,14 @@ const Navbar = () => {
             </h1>
           </div>
         </motion.div>
-        <div className="flex items-center gap-12">
+        <div className="flex items-center gap-8">
           <ul className="flex font-medium items-center gap-5">
             {user && user.role === "recruiter" ? (
               <>
-                <li className="hover:border-b-2 border-[#DF9755]">
+                <li className="text-white hover:text-neutral-400">
                   <Link to="/admin/companies">Companies</Link>
                 </li>
-                <li className="hover:border-b-2 border-[#DF9755]">
+                <li className="text-white hover:text-neutral-400">
                   <Link to="/admin/jobs">Jobs</Link>
                 </li>
               </>
@@ -73,15 +73,15 @@ const Navbar = () => {
             )}
           </ul>
           {!user ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center">
               <Link to="/login">
-                <Button variant="outline">Login</Button>
+                <Button variant="outline" className="bg-transparent text-white rounded-full p-5">Login</Button>
               </Link>
-              <Link to="/signup">
+              {/* <Link to="/signup">
                 <Button className="bg-[#F83002] hover:bg-[#DF9755]">
                   Signup
                 </Button>
-              </Link>
+              </Link> */}
             </div>
           ) : (
             <Popover open={open} onOpenChange={setOpen}>
@@ -102,7 +102,7 @@ const Navbar = () => {
                 onMouseLeave={() => setTimeout(() => setOpen(false), 500)}
               >
                 <div className="">
-                  <div className="flex gap-2 ">
+                  <div className="flex items-center gap-2 ">
                     <Avatar className="cursor-pointer">
                       <AvatarImage
                         src={user?.profile?.profilePhoto}

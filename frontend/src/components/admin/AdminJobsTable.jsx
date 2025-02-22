@@ -48,22 +48,22 @@ const AdminJobsTable = () => {
                 <TableCaption>A list of your recent posted jobs</TableCaption>
                 <TableHeader>
                     <TableRow>
-                        <TableHead>Company Name</TableHead>
-                        <TableHead>Role</TableHead>
-                        <TableHead>Date</TableHead>
-                        <TableHead className="text-right">Action</TableHead>
+                        <TableHead className="text-gray-200 ">Company Name</TableHead>
+                        <TableHead className="text-gray-200">Role</TableHead>
+                        <TableHead className="text-gray-200">Date</TableHead>
+                        <TableHead className="text-right text-gray-200">Action</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody> 
                     {
                         filterJobs?.map((job) => (
                             <tr key={job._id}>
-                                <TableCell>{job?.company?.name}</TableCell>
-                                <TableCell>{job?.title}</TableCell>
-                                <TableCell>{job?.createdAt.split("T")[0]}</TableCell>
+                                <TableCell className="text-gray-100 text-xl" >{job?.company?.name}</TableCell>
+                                <TableCell className="text-gray-100 text-xl">{job?.title}</TableCell>
+                                <TableCell className="text-gray-200">{job?.createdAt.split("T")[0]}</TableCell>
                                 <TableCell className="text-right cursor-pointer">
                                     <Popover>
-                                        <PopoverTrigger><MoreHorizontal /></PopoverTrigger>
+                                        <PopoverTrigger className='text-gray-200'><MoreHorizontal /></PopoverTrigger>
                                         <PopoverContent className="w-32">
                                             <div onClick={() => {
                                                 dispatch(setSingleJob(job));

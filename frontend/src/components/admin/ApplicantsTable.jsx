@@ -29,18 +29,18 @@ const ApplicantsTable = () => {
     return (
         <div>
             <Table>
-                <TableCaption>A list of your recent applied user</TableCaption>
+                <TableCaption className="text-gray-300">A list of your recent applied user</TableCaption>
                 <TableHeader>
                     <TableRow>
-                        <TableHead>FullName</TableHead>
-                        <TableHead>Email</TableHead>
-                        <TableHead>Contact</TableHead>
-                        <TableHead>Resume</TableHead>
-                        <TableHead>Date</TableHead>
-                        <TableHead className="text-right">Action</TableHead>
+                        <TableHead className="text-gray-200">FullName</TableHead>
+                        <TableHead className="text-gray-200">Email</TableHead>
+                        <TableHead className="text-gray-200">Contact</TableHead>
+                        <TableHead className="text-gray-200">Resume</TableHead>
+                        <TableHead className="text-gray-200">Date</TableHead>
+                        <TableHead className="text-right text-gray-200">Action</TableHead>
                     </TableRow>
                 </TableHeader>
-                <TableBody>
+                <TableBody className="text-gray-200">
                     {
                         applicants && applicants?.applications?.map((item) => (
                             <tr key={item._id}>

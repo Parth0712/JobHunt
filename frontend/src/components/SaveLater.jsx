@@ -28,10 +28,10 @@ const SaveLater = () => {
   };
 
   return (
-    <>
+    <div className="bg-black">
       <Navbar />
       <div className="max-w-7xl mx-auto my-10">
-        <h1 className="font-bold text-xl my-10">
+        <h1 className="font-bold text-xl my-10 text-gray-100">
           Saved Jobs ({savedjob.length})
         </h1>
         <motion.div
@@ -44,7 +44,7 @@ const SaveLater = () => {
             {savedjob.map((job) => (
               <div
                 key={job._id}
-                className="p-5 rounded-md shadow-xl bg-white border border-gray-100"
+                className="p-5 rounded-md shadow-xl bg-transparent border border-gray-100"
               >
                 <div className="flex items-center justify-between">
                   <p className="text-sm text-gray-500">
@@ -67,15 +67,15 @@ const SaveLater = () => {
                     </Avatar>
                   </Button>
                   <div>
-                    <h1 className="font-medium text-lg">
+                    <h1 className="font-medium text-lg text-gray-200">
                       {job?.company?.name}
                     </h1>
-                    <p className="text-sm text-gray-500">India</p>
+                    <p className="text-sm text-gray-400">India</p>
                   </div>
                 </div>
                 <div>
-                  <h1 className="font-bold text-lg my-2">{job?.title}</h1>
-                  <p className="text-sm text-gray-600">{job?.description}</p>
+                  <h1 className="font-bold text-lg my-2 text-gray-300">{job?.title}</h1>
+                  <p className="text-sm text-gray-500">{job?.description}</p>
                 </div>
                 <div className="flex items-center gap-2 mt-4">
                   <Badge className={"text-blue-700 font-bold"} variant="ghost">
@@ -98,7 +98,7 @@ const SaveLater = () => {
           </div>
         </motion.div>
       </div>
-    </>
+    </div>
   );
 };
 

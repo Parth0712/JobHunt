@@ -66,12 +66,12 @@ const JobDescription = () => {
   }, [jobId, dispatch, user?._id]);
 
   return (
-    <>
+    <div className="bg-black mt-28">
       <Navbar />
       <div className="max-w-7xl mx-auto my-10">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="font-bold text-xl">{singleJob?.title}</h1>
+            <h1 className="font-bold text-xl text-gray-100">{singleJob?.title}</h1>
             <div className="flex items-center gap-2 mt-4">
               <Badge className={"text-blue-700 font-bold"} variant="ghost">
                 {singleJob?.postion} Positions
@@ -96,55 +96,55 @@ const JobDescription = () => {
             {isApplied ? "Already Applied" : "Apply Now"}
           </Button>
         </div>
-        <h1 className="border-b-2 border-b-gray-300 font-medium py-4">
+        <h1 className="border-b-2 border-b-gray-300 font-medium py-4 text-gray-200">
           Job Description
         </h1>
         <div className="my-4">
-          <h1 className="font-bold my-1">
+          <h1 className="font-bold my-1 text-gray-200">
             Role:{" "}
-            <span className="pl-4 font-normal text-gray-800">
+            <span className="pl-4 font-normal text-gray-300">
               {singleJob?.title}
             </span>
           </h1>
-          <h1 className="font-bold my-1">
+          <h1 className="font-bold my-1 text-gray-200">
             Location:{" "}
-            <span className="pl-4 font-normal text-gray-800">
+            <span className="pl-4 font-normal text-gray-300">
               {singleJob?.location}
             </span>
           </h1>
-          <h1 className="font-bold my-1">
+          <h1 className="font-bold my-1 text-gray-200">
             Description:{" "}
-            <span className="pl-4 font-normal text-gray-800">
+            <span className="pl-4 font-normal text-gray-300">
               {singleJob?.description}
             </span>
           </h1>
-          <h1 className="font-bold my-1">
+          <h1 className="font-bold my-1 text-gray-200">
             Experience:{" "}
-            <span className="pl-4 font-normal text-gray-800">
+            <span className="pl-4 font-normal text-gray-300">
               {singleJob?.experience} yrs
             </span>
           </h1>
-          <h1 className="font-bold my-1">
+          <h1 className="font-bold my-1 text-gray-200">
             Salary:{" "}
-            <span className="pl-4 font-normal text-gray-800">
+            <span className="pl-4 font-normal text-gray-300">
               {singleJob?.salary}LPA
             </span>
           </h1>
-          <h1 className="font-bold my-1">
+          <h1 className="font-bold my-1 text-gray-200">
             Total Applicants:{" "}
-            <span className="pl-4 font-normal text-gray-800">
+            <span className="pl-4 font-normal text-gray-300">
               {singleJob?.applications?.length}
             </span>
           </h1>
-          <h1 className="font-bold my-1">
+          <h1 className="font-bold my-1 text-gray-200">
             Posted Date:{" "}
-            <span className="pl-4 font-normal text-gray-800">
+            <span className="pl-4 font-normal text-gray-300">
               {singleJob?.createdAt.split("T")[0]}
             </span>
           </h1>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

@@ -32,7 +32,7 @@ const Job = ({ job }) => {
     };
 
     return (
-        <div className='p-5 rounded-md shadow-xl border border-gray-500'>
+        <div className='p-5 rounded-md shadow-xl bg-black border hover:border-red-400'>
             <div className='flex items-center justify-between'>
                 <p className='text-sm text-gray-500'>{daysAgoFunction(job?.createdAt) === 0 ? "Today" : `${daysAgoFunction(job?.createdAt)} days ago`}</p>
                 <Button variant="outline" onClick={handleSaveLater} className="rounded-full " size="icon"><Bookmark /></Button>

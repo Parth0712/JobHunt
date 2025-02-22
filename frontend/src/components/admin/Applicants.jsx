@@ -24,10 +24,10 @@ const Applicants = () => {
         fetchAllApplicants();
     }, []);
     return (
-        <div>
+        <div className='bg-black'>
             <Navbar />
-            <div className='max-w-7xl mx-auto'>
-                <h1 className='font-bold text-xl my-5'>Applicants {applicants?.applications?.length}</h1>
+            <div className='max-w-7xl mx-auto mt-28'>
+                <h1 className='font-bold text-xl my-5 text-gray-200'>Applicants {applicants?.applications?.length}</h1>
                 <ApplicantsTable />
             </div>
         </div>

@@ -29,13 +29,13 @@ const AppliedJobTable = () => {
         <TableCaption>A list of your applied jobs</TableCaption>
         <TableHeader>
           <TableRow>
-            <TableHead>Date</TableHead>
-            <TableHead>Job Role</TableHead>
-            <TableHead>Company</TableHead>
-            <TableHead className="text-right">Status</TableHead>
+            <TableHead className="text-gray-300">Date</TableHead>
+            <TableHead className="text-gray-300">Job Role</TableHead>
+            <TableHead className="text-gray-300">Company</TableHead>
+            <TableHead className="text-right text-gray-300">Status</TableHead>
           </TableRow>
         </TableHeader>
-        <TableBody>
+        <TableBody className="text-gray-400">
           {allAppliedJobs.length <= 0 ? (
             <span>You haven't applied any job yet.</span>
           ) : (

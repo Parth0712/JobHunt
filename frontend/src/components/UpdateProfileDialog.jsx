@@ -21,36 +21,6 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
   const [loading, setLoading] = useState(false);
   const { user } = useSelector((store) => store.auth);
 
-  //   const svgRef = useRef(null);
-
-  //   useEffect(() => {
-  //     const svgElement = svgRef.current;
-  //     console.log(svgElement)
-  //     const closeDialog = () => {
-  //       const dialogElement = svgElement.parentElement.parentElement;
-  //       dialogElement.setAttribute('data-state', 'closed');
-  //     };
-
-  //     if (svgElement) {
-  //       svgElement.addEventListener('click', closeDialog);
-  //     }
-
-  //     return () => {
-  //       if (svgElement) {
-  //         svgElement.removeEventListener('click', closeDialog);
-  //       }
-  //     };
-  //   }, [svgRef]);
-
-  //   const svgElement = document.querySelector('svg.lucide.lucide-x.h-4.w-4');
-
-  //     svgElement.addEventListener('click', function() {
-  //       // Your function to close the dialog here
-  //       // For example, you can try manipulating the data-state attribute of the parent element:
-  //       const dialogElement = svgElement.parentElement.parentElement; // Assuming the dialog is the grandparent
-  //       dialogElement.setAttribute('data-state', 'closed');
-  //     });
-
   const [input, setInput] = useState({
     fullname: user?.fullname || "",
     email: user?.email || "",
@@ -111,16 +81,12 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
     <div>
       <Dialog open={open}>
         <DialogContent
-          className="sm:max-w-[425px]"
+          className="sm:max-w-[425px] bg-slate-900 text-gray-300"
           onInteractOutside={() => setOpen(false)}
         >
           <DialogHeader>
-            {/* <button onClick={() => setOpen(false)} className="absolute top-2 right-2">
-                <span className="material-icons">close</span>
-            </button> */}
-            {/* <svg ref={svgRef} className="lucide lucide-x h-4 w-4" /> */}
             <DialogTitle>Update Profile</DialogTitle>
-            <X className="absolute z-10 top-2 right-2 bg-gray-100 cursor-pointer" onClick={() => setOpen(false)} />
+            <X className="absolute z-10 top-2 right-2 bg-gray-900 cursor-pointer" onClick={() => setOpen(false)} />
           </DialogHeader>
           <form onSubmit={submitHandler}>
             <div className="grid gap-4 py-4">
@@ -134,7 +100,7 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                   type="text"
                   value={input.fullname}
                   onChange={changeEventHandler}
-                  className="col-span-3"
+                  className="col-span-3 bg-transparent"
                 />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
@@ -147,7 +113,7 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                   type="email"
                   value={input.email}
                   onChange={changeEventHandler}
-                  className="col-span-3"
+                  className="col-span-3 bg-transparent"
                 />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
@@ -159,7 +125,7 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                   name="number"
                   value={input.phoneNumber}
                   onChange={changeEventHandler}
-                  className="col-span-3"
+                  className="col-span-3 bg-transparent"
                 />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
@@ -171,7 +137,7 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                   name="bio"
                   value={input.bio}
                   onChange={changeEventHandler}
-                  className="col-span-3"
+                  className="col-span-3 bg-transparent"
                 />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
@@ -183,7 +149,7 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                   name="skills"
                   value={input.skills}
                   onChange={changeEventHandler}
-                  className="col-span-3"
+                  className="col-span-3 bg-transparent"
                 />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
@@ -191,23 +157,23 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                   Resume
                 </Label>
                 <Input
+                  className="col-span-3 bg-transparent text-gray-200"
                   id="file"
                   name="file"
                   type="file"
                   accept="image/*"
                   onChange={fileChangeHandler}
-                  className="col-span-3"
                 />
               </div>
             </div>
             <DialogFooter>
               {loading ? (
-                <Button className="w-full my-4 bg-[#EB5A3C]">
+                <Button className="w-full my-40 bg-black hover:bg-gray-800">
                   {" "}
                   <Loader2 className="mr-2 h-4 w-4  animate-spin" /> Please wait{" "}
                 </Button>
               ) : (
-                <Button type="submit" className="w-full my-4 bg-[#DF9755]">
+                <Button type="submit" className="w-full my-4 bg-black hover:bg-gray-800">
                   Update
                 </Button>
               )}

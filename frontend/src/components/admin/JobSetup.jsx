@@ -84,9 +84,9 @@ const PostJob = () => {
   }
 
   return (
-    <div>
+    <div className="bg-black">
       <Navbar />
-      <div className="flex items-center justify-center w-screen my-5">
+      <div className="flex items-center justify-center w-screen my-5 mt-28">
         <form
           onSubmit={handleSubmit}
           className="p-8 max-w-4xl border border-gray-200 shadow-lg rounded-md"
@@ -205,7 +205,7 @@ const PostJob = () => {
               <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please wait{" "}
             </Button>
           ) : (
-            <Button type="submit" className="w-full my-4">
+            <Button type="submit" className="w-full my-4 bg-blue-500">
               Post New Job
             </Button>
           )}

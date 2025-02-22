@@ -59,13 +59,13 @@ const PostJob = () => {
     }
 
     return (
-        <div>
+        <div className='bg-black'>
             <Navbar />
-            <div className='flex items-center justify-center w-screen my-5'>
+            <div className='flex items-center justify-center w-screen my-5 mt-28'>
                 <form onSubmit = {submitHandler} className='p-8 max-w-4xl border border-gray-200 shadow-lg rounded-md'>
-                    <div className='grid grid-cols-2 gap-2'>
+                    <div className='grid grid-cols-2 gap-2 '>
                         <div>
-                            <Label>Title</Label>
+                            <Label className="text-gray-200">Title</Label>
                             <Input
                                 type="text"
                                 name="title"
@@ -75,7 +75,7 @@ const PostJob = () => {
                             />
                         </div>
                         <div>
-                            <Label>Description</Label>
+                            <Label className="text-gray-200">Description</Label>
                             <Input
                                 type="text"
                                 name="description"
@@ -85,7 +85,7 @@ const PostJob = () => {
                             />
                         </div>
                         <div>
-                            <Label>Requirements</Label>
+                            <Label className="text-gray-200">Requirements</Label>
                             <Input
                                 type="text"
                                 name="requirements"
@@ -95,7 +95,7 @@ const PostJob = () => {
                             />
                         </div>
                         <div>
-                            <Label>Salary</Label>
+                            <Label className="text-gray-200">Salary</Label>
                             <Input
                                 type="text"
                                 name="salary"
@@ -105,7 +105,7 @@ const PostJob = () => {
                             />
                         </div>
                         <div>
-                            <Label>Location</Label>
+                            <Label className="text-gray-200">Location</Label>
                             <Input
                                 type="text"
                                 name="location"
@@ -115,7 +115,7 @@ const PostJob = () => {
                             />
                         </div>
                         <div>
-                            <Label>Job Type</Label>
+                            <Label className="text-gray-200">Job Type</Label>
                             <Input
                                 type="text"
                                 name="jobType"
@@ -125,7 +125,7 @@ const PostJob = () => {
                             />
                         </div>
                         <div>
-                            <Label>Experience Level</Label>
+                            <Label className="text-gray-200">Experience Level</Label>
                             <Input
                                 type="text"
                                 name="experience"
@@ -135,7 +135,7 @@ const PostJob = () => {
                             />
                         </div>
                         <div>
-                            <Label>No of Postion</Label>
+                            <Label className="text-gray-200">No of Postion</Label>
                             <Input
                                 type="number"
                                 name="position"

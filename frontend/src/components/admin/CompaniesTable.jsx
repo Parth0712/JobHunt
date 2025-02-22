@@ -41,13 +41,13 @@ const CompaniesTable = () => {
     return (
         <div>
             <Table>
-                <TableCaption>A list of your recent registered companies</TableCaption>
+                <TableCaption className="text-gray-300">A list of your recent registered companies</TableCaption>
                 <TableHeader>
                     <TableRow>
-                        <TableHead>Logo</TableHead>
-                        <TableHead>Name</TableHead>
-                        <TableHead>Date</TableHead>
-                        <TableHead className="text-right">Action</TableHead>
+                        <TableHead className="text-gray-200">Logo</TableHead>
+                        <TableHead className="text-gray-200">Name</TableHead>
+                        <TableHead className="text-gray-200">Date</TableHead>
+                        <TableHead className="text-right text-gray-200">Action</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -59,11 +59,11 @@ const CompaniesTable = () => {
                                         <AvatarImage src={company.logo}/>
                                     </Avatar>
                                 </TableCell>
-                                <TableCell>{company.name}</TableCell>
-                                <TableCell>{company.createdAt.split("T")[0]}</TableCell>
+                                <TableCell className="text-gray-100 text-xl">{company.name}</TableCell>
+                                <TableCell className="text-gray-100 text-md">{company.createdAt.split("T")[0]}</TableCell>
                                 <TableCell className="text-right cursor-pointer">
                                     <Popover>
-                                        <PopoverTrigger><MoreHorizontal /></PopoverTrigger>
+                                        <PopoverTrigger className='text-white'><MoreHorizontal /></PopoverTrigger>
                                         <PopoverContent className="w-32">
                                             <div onClick={()=> navigate(`/admin/companies/${company._id}`)} className='flex items-center gap-2 w-fit cursor-pointer'>
                                                 <Edit2 className='w-4' />

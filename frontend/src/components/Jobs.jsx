@@ -149,8 +149,8 @@ const Dashboard = () => {
 
   return (
     <div className="flex flex-1">
-      <div className="px-4 md:p-6 bg-black flex flex-col gap-2 flex-1 w-full h-full">
-        <div className="flex gap-2 ">
+      <div className="px-4 rounded-tl-2xl border border-neutral-700 md:p-6 bg-neutral-950 flex flex-col gap-2 flex-1 w-full h-full">
+        <div className="flex gap-2">
           {filterJobs.length <= 0 ? (
             <span>Job not found</span>
           ) : (
