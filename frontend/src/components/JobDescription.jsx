@@ -113,6 +113,18 @@ const JobDescription = () => {
             </span>
           </h1>
           <h1 className="font-bold my-1 text-gray-200">
+          Requirements:{" "}
+            <span className="pl-4 font-normal text-gray-300">
+              {singleJob?.requirements}
+            </span>
+          </h1>
+          <h1 className="font-bold my-1 text-gray-200">
+          Job Type:{" "}
+            <span className="pl-4 font-normal text-gray-300">
+              {singleJob?.jobType}
+            </span>
+          </h1>
+          <h1 className="font-bold my-1 text-gray-200">
             Description:{" "}
             <span className="pl-4 font-normal text-gray-300">
               {singleJob?.description}
@@ -121,7 +133,7 @@ const JobDescription = () => {
           <h1 className="font-bold my-1 text-gray-200">
             Experience:{" "}
             <span className="pl-4 font-normal text-gray-300">
-              {singleJob?.experience} yrs
+              {singleJob?.experienceLevel} years
             </span>
           </h1>
           <h1 className="font-bold my-1 text-gray-200">

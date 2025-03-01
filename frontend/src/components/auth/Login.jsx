@@ -20,8 +20,8 @@ const Login = () => {
   const BottomGradient = () => {
     return (
       <>
-        <span className="group-hover/btn:opacity-100 block transition duration-500 opacity-0 absolute h-px w-full -bottom-px inset-x-0 bg-gradient-to-r from-transparent via-cyan-500 to-transparent" />
-        <span className="group-hover/btn:opacity-100 blur-sm block transition duration-500 opacity-0 absolute h-px w-1/2 mx-auto -bottom-px inset-x-10 bg-gradient-to-r from-transparent via-indigo-500 to-transparent" />
+        <span className="group-hover/btn:opacity-100 block transition duration-500 opacity-0 absolute h-px w-full -bottom-px inset-x-0 bg-gradient-to-r from-transparent via-cyan-100 to-transparent" />
+        <span className="group-hover/btn:opacity-100 blur-sm block transition duration-500 opacity-0 absolute h-px w-1/2 mx-auto -bottom-px inset-x-10 bg-gradient-to-r from-transparent via-gray-50 to-transparent" />
       </>
     );
   };
@@ -85,7 +85,7 @@ const Login = () => {
                 value={input.email}
                 name="email"
                 onChange={changeEventHandler}
-                placeholder="pravin@gmail.com"
+                placeholder="xyz@gmail.com"
               />
             </div>
 
@@ -132,15 +132,15 @@ const Login = () => {
             ) : (
               <button
                 type="submit"
-                className="relative mb-5 group/btn items-center justify-start px-4 w-full text-black rounded-md h-10 font-medium shadow-input bg-zinc-900 dark:shadow-[0px_0px_1px_1px_var(--neutral-800)]"
+                className="relative mb-5 group/btn items-center justify-start px-4 w-full text-black rounded-md h-10 font-medium shadow-input bg-orange-700 dark:shadow-[0px_0px_1px_1px_var(--neutral-800)]"
               >
-                <span className="text-neutral-300 text-sm">Login</span>
+                <span className="text-neutral-300 text-xl">Login</span>
                 <BottomGradient />
               </button>
             )}
-            <span className="text-md text-gray-300">
+            <span className="text-lg text-gray-300">
               Don't have an account?{" "}
-              <Link to="/signup" className="text-blue-500">
+              <Link to="/signup" className="text-red-500">
                 Signup
               </Link>
             </span>

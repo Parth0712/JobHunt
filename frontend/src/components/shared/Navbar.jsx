@@ -41,10 +41,11 @@ const Navbar = () => {
           exit={{ opacity: 0, y: 100 }}
           transition={{ duration: 0.5 }}
         >
-          <div>
-            <h1 className="text-white text-2xl font-bold">
+          <div className="w-1/5 flex ">
+            {/* <h1 className="text-white text-2xl font-bold">
               Job<span className="text-[#F83002]">Portal</span>
-            </h1>
+            </h1> */}
+            <img src="./src/assets/Logo.png" alt="logo" />
           </div>
         </motion.div>
         <div className="flex items-center gap-8">

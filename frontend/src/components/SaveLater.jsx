@@ -8,11 +8,13 @@ import { Badge } from "./ui/badge";
 import { setSaveJob } from "../redux/jobSlice";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 
 const SaveLater = () => {
   const dispatch = useDispatch();
   const { savedjob } = useSelector((store) => store.job);
   // console.log(savedjob);
+  const navigate = useNavigate();
 
   const daysAgoFunction = (mongodbTime) => {
     const createdAt = new Date(mongodbTime);
@@ -44,10 +46,10 @@ const SaveLater = () => {
             {savedjob.map((job) => (
               <div
                 key={job._id}
-                className="p-5 rounded-md shadow-xl bg-transparent border border-gray-100"
+                className="p-5 rounded-xl shadow-xl bg-gradient-to-tr from-gray-800 to-gray-300 border-gray-100"
               >
                 <div className="flex items-center justify-between">
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-gray-900">
                     {daysAgoFunction(job?.createdAt) === 0
                       ? "Today"
                       : `${daysAgoFunction(job?.createdAt)} days ago`}
@@ -67,29 +69,30 @@ const SaveLater = () => {
                     </Avatar>
                   </Button>
                   <div>
-                    <h1 className="font-medium text-lg text-gray-200">
+                    <h1 className="font-medium text-lg text-gray-900">
                       {job?.company?.name}
                     </h1>
-                    <p className="text-sm text-gray-400">India</p>
+                    <p className="text-sm text-gray-800">India</p>
                   </div>
                 </div>
                 <div>
-                  <h1 className="font-bold text-lg my-2 text-gray-300">{job?.title}</h1>
-                  <p className="text-sm text-gray-500">{job?.description}</p>
+                  <h1 className="font-bold text-lg my-2 text-gray-950">{job?.title}</h1>
+                  <p className="text-sm text-gray-800">{job?.description}</p>
                 </div>
                 <div className="flex items-center gap-2 mt-4">
-                  <Badge className={"text-blue-700 font-bold"} variant="ghost">
+                  <Badge className={"text-orange-500 font-bold"} variant="ghost">
                     {job?.position} Positions
                   </Badge>
-                  <Badge className={"text-[#F83002] font-bold"} variant="ghost">
+                  <Badge className={"text-red-400 font-bold"} variant="ghost">
                     {job?.jobType}
                   </Badge>
-                  <Badge className={"text-[#7209b7] font-bold"} variant="ghost">
+                  <Badge className={"text-indigo-900 font-bold"} variant="ghost">
                     {job?.salary}LPA
                   </Badge>
                 </div>
                 <div className="flex items-center gap-4 mt-4">
-                  <Button className="bg-[#000000]" onClick={() => removeJob(job._id)}>
+                  <Button className="bg-transparent text-gray-100" onClick={() => navigate(`/description/${job?._id}`)}>Details</Button>
+                  <Button className="bg-red-500" onClick={() => removeJob(job._id)}>
                     Remove
                   </Button>
                 </div>

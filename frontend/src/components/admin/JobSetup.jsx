@@ -94,14 +94,14 @@ const PostJob = () => {
           <Button
             onClick={() => navigate("/admin/jobs")}
             variant="outline"
-            className="flex items-center gap-2 text-gray-500 font-semibold"
+            className="text-gray-500 font-semibold"
           >
             <ArrowLeft />
             <span>Back</span>
           </Button>
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <Label>Title</Label>
+              <Label className="text-gray-200">Title</Label>
               <Input
                 type="text"
                 name="title"
@@ -111,7 +111,7 @@ const PostJob = () => {
               />
             </div>
             <div>
-              <Label>Description</Label>
+              <Label className="text-gray-200">Description</Label>
               <Input
                 type="text"
                 name="description"
@@ -121,7 +121,7 @@ const PostJob = () => {
               />
             </div>
             <div>
-              <Label>Requirements</Label>
+              <Label className="text-gray-200">Requirements</Label>
               <Input
                 type="text"
                 name="requirements"
@@ -131,9 +131,9 @@ const PostJob = () => {
               />
             </div>
             <div>
-              <Label>Salary</Label>
+              <Label className="text-gray-200">Salary Lpa</Label>
               <Input
-                type="text"
+                type="number"
                 name="salary"
                 value={input.salary}
                 onChange={changeEventHandler}
@@ -141,7 +141,7 @@ const PostJob = () => {
               />
             </div>
             <div>
-              <Label>Location</Label>
+              <Label className="text-gray-200">Location</Label>
               <Input
                 type="text"
                 name="location"
@@ -151,7 +151,7 @@ const PostJob = () => {
               />
             </div>
             <div>
-              <Label>Job Type</Label>
+              <Label className="text-gray-200">Job Type</Label>
               <Input
                 type="text"
                 name="jobType"
@@ -161,9 +161,9 @@ const PostJob = () => {
               />
             </div>
             <div>
-              <Label>Experience Level</Label>
+              <Label className="text-gray-200">Experience Level</Label>
               <Input
-                type="text"
+                type="number"
                 name="experience"
                 value={input.experience}
                 onChange={changeEventHandler}
@@ -171,7 +171,7 @@ const PostJob = () => {
               />
             </div>
             <div>
-              <Label>No of Postion</Label>
+              <Label className="text-gray-200">No of Postion</Label>
               <Input
                 type="number"
                 name="position"

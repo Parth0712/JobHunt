@@ -7,8 +7,10 @@ import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { setSaveJob } from '../redux/jobSlice';
 import { toast } from 'sonner';
+import { GlareCard } from './ui/GlareCard';
 
 const Job = ({ job }) => {
+    // console.log(job);
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const savedJobs = useSelector((state) => state.job.savedjob) || [];
@@ -32,9 +34,10 @@ const Job = ({ job }) => {
     };
 
     return (
-        <div className='p-5 rounded-md shadow-xl bg-black border hover:border-red-400'>
+        <div className='p-5 rounded-3xl shadow-xl bg-gradient-to-tr from-gray-800 to-gray-300'>
+          {/* <GlareCard className="px-8 py-6"> */}
             <div className='flex items-center justify-between'>
-                <p className='text-sm text-gray-500'>{daysAgoFunction(job?.createdAt) === 0 ? "Today" : `${daysAgoFunction(job?.createdAt)} days ago`}</p>
+                <p className='text-sm text-gray-950'>{daysAgoFunction(job?.createdAt) === 0 ? "Today" : `${daysAgoFunction(job?.createdAt)} days ago`}</p>
                 <Button variant="outline" onClick={handleSaveLater} className="rounded-full " size="icon"><Bookmark /></Button>
             </div>
 
@@ -45,31 +48,33 @@ const Job = ({ job }) => {
                     </Avatar>
                 </Button>
                 <div>
-                    <h1 className='font-medium text-lg text-gray-200'>{job?.company?.name}</h1>
-                    <p className='text-sm text-gray-500'>India</p>
+                    <h1 className='font-medium text-2xl text-gray-900'>{job?.company?.name}</h1>
+                    <p className='text-sm text-gray-900'>India</p>
                 </div>
             </div>
 
             <div>
-                <h1 className='font-bold text-lg my-2 text-gray-400'>{job?.title}</h1>
-                <p className='text-sm text-gray-600'>{job?.description}</p>
+                <h1 className='font-bold text-xl mt-5 text-slate-950'>{job?.title}</h1>
+                <h1 className='text-md font-bold text-slate-900'>{job?.requirements}</h1>
+                <p className='text-sm text-gray-900 my-2'>{job?.description}</p>
             </div>
             <div className='flex items-center gap-2 mt-4'>
                 <Badge className={'text-[#EB5A3C]  font-bold'} variant="ghost">{job?.position} Positions</Badge>
                 <Badge className={'text-[#DF9755] font-bold'} variant="ghost">{job?.jobType}</Badge>
-                <Badge className={'text-[#7209b7] font-bold'} variant="ghost">{job?.salary}LPA</Badge>
+                <Badge className={'text-indigo-900 font-bold'} variant="ghost">{job?.salary}LPA</Badge>
             </div>
             <div className='flex items-center gap-4 mt-4'>
-                <Button className="bg-transparent text-gray-100" onClick={() => navigate(`/description/${job?._id}`)}>Details</Button>
+                <Button className="bg-orange-600 text-gray-100" onClick={() => navigate(`/description/${job?._id}`)}>Details</Button>
                 {
                     savedJobs.some(savedJob => savedJob._id === job._id) ? (
                         <Button className="bg-gray-800">Saved</Button>
                     ) : (
-                        <Button className="bg-transparent" onClick={handleSaveLater} >Save For Later</Button>
+                        <Button className="bg-indigo-700" onClick={handleSaveLater} >Save For Later</Button>
                     )
                 }
             </div>
-        </div>
+            {/* </GlareCard> */}
+         </div>
     );
 };
 

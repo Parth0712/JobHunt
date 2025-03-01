@@ -10,21 +10,21 @@ import {
 } from "./ui/table";
 import { Badge } from "./ui/badge";
 import { useSelector } from "react-redux";
-import Fireworks from "react-canvas-confetti/dist/presets/fireworks";
 
 const AppliedJobTable = () => {
   const { allAppliedJobs } = useSelector((store) => store.job);
-  const [showFireworks, setShowFireworks] = useState(false);
+  // const [alertShown, setAlertShown] = useState(false);
 
-  useEffect(() => {
-    if (allAppliedJobs.some((job) => job.status === "accepted")) {
-      setShowFireworks(true);
-    }
-  }, [allAppliedJobs]);
+  // useEffect(() => {
+  //   const acceptedJob = allAppliedJobs.find((job) => job.status === "accepted");
+  //   if (acceptedJob && !alertShown) {
+  //     alert(`Congratulations! Job accepted: ${acceptedJob?.job?.title}`);
+  //     setAlertShown(true);
+  //   }
+  // }, [allAppliedJobs, alertShown]);
 
   return (
     <div>
-      {showFireworks && <Fireworks autorun={{ speed: 2, duration:2000}} />}
       <Table>
         <TableCaption>A list of your applied jobs</TableCaption>
         <TableHeader>
