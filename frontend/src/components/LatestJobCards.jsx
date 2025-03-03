@@ -1,7 +1,6 @@
 import React from "react";
 import { Badge } from "./ui/badge";
 import { useNavigate } from "react-router-dom";
-import { GlareCard } from "./ui/GlareCard";
 import { Button } from "./ui/button";
 import { Avatar, AvatarImage } from "./ui/avatar";
 import { useSelector } from "react-redux";
@@ -13,7 +12,6 @@ const LatestJobCards = ({ job }) => {
   const handleSaveLater = () => {
     if (!savedJobs.some(savedJob => savedJob._id === job._id)) {
         const updatedSavedJobs = [...savedJobs, job];
-        // console.log(updatedSavedJobs);
         dispatch(setSaveJob(updatedSavedJobs));
         toast.success("Job Saved Successfully");
     } else {
@@ -38,7 +36,7 @@ const LatestJobCards = ({ job }) => {
         <p className="text-sm mx-1 my-2 text-gray-950">India</p>
       <div>
         <h1 className="font-bold text-xl my-2 text-gray-900">{job?.title}</h1>
-        <p className="text-sm text-gray-950">{job?.description}</p>
+        <p className="text-sm text-gray-950 truncate">{job?.description}</p>
       </div>
       <div className="flex items-center gap-2 mt-4">
         <Badge className={"text-[#EB5A3C] font-bold"} variant="ghost">
@@ -62,37 +60,7 @@ const LatestJobCards = ({ job }) => {
                       }
                   </div>
     </div>
-    // <div onClick={() => navigate(`/description/${job._id}`)}>
-    //   <GlareCard className="px-8 py-6">
-    //     <div className="flex items-center gap-2 my-2">
-    //       <Button className="p-6 " variant="outline" size="icon">
-    //         <Avatar>
-    //           <AvatarImage src={job?.company?.logo} />
-    //         </Avatar>
-    //       </Button>
-    //       <h1 className="font-medium text-2xl text-gray-300">
-    //         {job?.company?.name}
-    //       </h1>
-    //     </div>
-    //     <div>
-    //       <p className="text-sm text-gray-400">India</p>
-    //       <h1 className="font-bold text-xl my-2 text-gray-300">{job?.title}</h1>
-    //       <p className="text-md text-gray-400 pb-1">{job?.requirements}</p>
-    //       <p className="text-sm text-gray-500">{job?.description}</p>
-    //     </div>
-    //     <div className="flex items-center gap-2 mt-4">
-    //       <Badge className={"text-[#EB5A3C] font-bold"} variant="ghost">
-    //         {job?.position} Positions
-    //       </Badge>
-    //       <Badge className={"text-[#DF9755] font-bold"} variant="ghost">
-    //         {job?.jobType}
-    //       </Badge>
-    //       <Badge className={"text-[#FFB200] font-bold"} variant="ghost">
-    //         {job?.salary}LPA
-    //       </Badge>
-    //     </div>
-    //   </GlareCard>
-    // </div>
+    
   );
 };
 

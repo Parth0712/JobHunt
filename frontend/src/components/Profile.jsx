@@ -24,7 +24,7 @@ const Profile = () => {
       <div className="max-w-4xl mt-28 mx-auto border border-gray-200 rounded-2xl p-8">
         <div className="flex justify-between">
           <div className="flex items-center gap-4">
-            <Avatar className="h-24 w-24">
+            <Avatar className="h-24 w-24 bg-white">
               <AvatarImage src={user?.profile?.profilePhoto} alt="profile" />
             </Avatar>
             <div>

@@ -7,7 +7,6 @@ import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { setSaveJob } from '../redux/jobSlice';
 import { toast } from 'sonner';
-import { GlareCard } from './ui/GlareCard';
 
 const Job = ({ job }) => {
     // console.log(job);
@@ -35,7 +34,6 @@ const Job = ({ job }) => {
 
     return (
         <div className='p-5 rounded-3xl shadow-xl bg-gradient-to-tr from-gray-800 to-gray-300'>
-          {/* <GlareCard className="px-8 py-6"> */}
             <div className='flex items-center justify-between'>
                 <p className='text-sm text-gray-950'>{daysAgoFunction(job?.createdAt) === 0 ? "Today" : `${daysAgoFunction(job?.createdAt)} days ago`}</p>
                 <Button variant="outline" onClick={handleSaveLater} className="rounded-full " size="icon"><Bookmark /></Button>
@@ -55,8 +53,9 @@ const Job = ({ job }) => {
 
             <div>
                 <h1 className='font-bold text-xl mt-5 text-slate-950'>{job?.title}</h1>
-                <h1 className='text-md font-bold text-slate-900'>{job?.requirements}</h1>
-                <p className='text-sm text-gray-900 my-2'>{job?.description}</p>
+                <p className='text-md font-bold text-slate-900 truncate'>{job?.requirements}</p>
+                <p className='text-sm text-gray-900 my-2 truncate'>{job?.description}</p>
+
             </div>
             <div className='flex items-center gap-2 mt-4'>
                 <Badge className={'text-[#EB5A3C]  font-bold'} variant="ghost">{job?.position} Positions</Badge>
@@ -73,7 +72,6 @@ const Job = ({ job }) => {
                     )
                 }
             </div>
-            {/* </GlareCard> */}
          </div>
     );
 };

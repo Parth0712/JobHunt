@@ -206,7 +206,7 @@ const PostJob = () => {
             </Button>
           ) : (
             <Button type="submit" className="w-full my-4 bg-blue-500">
-              Post New Job
+              Update Job
             </Button>
           )}
           {/* {companies.length === 0 && (

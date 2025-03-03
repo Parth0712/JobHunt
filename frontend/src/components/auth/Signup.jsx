@@ -225,7 +225,6 @@ const Signup = () => {
             </span>
           </form>
         </div>
-        {/* <VortexDemo/> */}
         <div
           className="overflow-hidden"
           style={{

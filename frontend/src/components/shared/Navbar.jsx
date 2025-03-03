@@ -45,7 +45,7 @@ const Navbar = () => {
             {/* <h1 className="text-white text-2xl font-bold">
               Job<span className="text-[#F83002]">Portal</span>
             </h1> */}
-            <img src="./src/assets/Logo.png" alt="logo" />
+            <img src="../../src/assets/Logo.png" alt="logo" />
           </div>
         </motion.div>
         <div className="flex items-center gap-8">
@@ -88,7 +88,7 @@ const Navbar = () => {
             <Popover open={open} onOpenChange={setOpen}>
               <PopoverTrigger asChild>
                 <Avatar
-                  className="cursor-pointer w-11 h-11"
+                  className="cursor-pointer w-11 h-11 bg-white"
                   onMouseEnter={() => setOpen(true)}
                 >
                   <AvatarImage
@@ -104,7 +104,7 @@ const Navbar = () => {
               >
                 <div className="">
                   <div className="flex items-center gap-2 ">
-                    <Avatar className="cursor-pointer">
+                    <Avatar className="cursor-pointer bg-white">
                       <AvatarImage
                         src={user?.profile?.profilePhoto}
                         alt="@shadcn"

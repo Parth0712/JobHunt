@@ -13,7 +13,6 @@ import { setLoading, setUser } from "@/redux/authSlice";
 import { Loader2 } from "lucide-react";
 // import { FormDemo } from "../ui/FormDemo";
 import { Input } from "../ui/InputUI";
-// import { WavyBackgroundDemo } from "../ui/WavyBackgroundDemo";
 import { WavyBackground } from "../ui/WavyBackground";
 
 const Login = () => {

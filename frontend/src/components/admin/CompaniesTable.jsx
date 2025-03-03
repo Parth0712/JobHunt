@@ -55,7 +55,7 @@ const CompaniesTable = () => {
                         filterCompany?.map((company) => (
                             <tr>
                                 <TableCell>
-                                    <Avatar className="w-14 h-14">
+                                    <Avatar className="w-14 h-14 bg-white">
                                         <AvatarImage src={company.logo}/>
                                     </Avatar>
                                 </TableCell>
