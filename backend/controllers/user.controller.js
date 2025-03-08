@@ -121,12 +121,6 @@ export const updateProfile = async (req, res) => {
         
         const file = req.file;
         // cloudinary ayega idhar
-        let cloudResponse
-        if (file) {
-            const fileUri = getDataUri(file);
-            cloudResponse = await cloudinary.uploader.upload(fileUri.content);
-        }
-
 
         let skillsArray;
         if(skills){
@@ -149,8 +143,8 @@ export const updateProfile = async (req, res) => {
         if(skills) user.profile.skills = skillsArray
       
         // resume comes later here...
-        if(cloudResponse){
-            user.profile.resume = cloudResponse.secure_url // save the cloudinary url
+        if(file){
+            user.profile.resume = file.buffer // save the cloudinary url
             user.profile.resumeOriginalName = file.originalname // Save the original file name
         }
 

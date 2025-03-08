@@ -4,6 +4,7 @@ import Signup from './components/auth/Signup'
 import Home from './components/Home'
 import Browse from './components/Browse'
 import Profile from './components/Profile'
+import Resume from './components/Resume'
 import JobDescription from './components/JobDescription'
 import Companies from './components/admin/Companies'
 import CompanyCreate from './components/admin/CompanyCreate'
@@ -50,6 +51,10 @@ const appRouter = createBrowserRouter([
   {
     path: "/profile",
     element: <Profile />
+  },
+  {
+    path: "/resume/:id",
+    element: <Resume />
   },
   // admin ke liye yha se start hoga
   {

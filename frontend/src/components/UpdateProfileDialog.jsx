@@ -161,7 +161,7 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                   id="file"
                   name="file"
                   type="file"
-                  accept="image/*"
+                  accept="application/pdf"
                   onChange={fileChangeHandler}
                 />
               </div>

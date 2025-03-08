@@ -67,7 +67,8 @@ const Profile = () => {
           {isResume ? (
             <a
               target="blank"
-              href={user?.profile?.resume}
+              href={`http://localhost:5173/resume/${user?._id}`}
+              // href={user?.profile?.resume}
               className="text-blue-500 w-full hover:underline cursor-pointer"
             >
               {user?.profile?.resumeOriginalName}
