@@ -16,6 +16,7 @@ import ProtectedRoute from './components/admin/ProtectedRoute'
 import SaveLater from './components/SaveLater'
 import JobSetup from './components/admin/JobSetup'
 import { Jobs } from './components/Jobs'
+import Analyzer from "./components/Analyzer";
 
 
 const appRouter = createBrowserRouter([
@@ -55,6 +56,11 @@ const appRouter = createBrowserRouter([
   {
     path: "/resume/:id",
     element: <Resume />
+  },
+
+  {
+    path: "/analyze", // New route for the Analyzer page
+    element: <Analyzer />,
   },
   // admin ke liye yha se start hoga
   {

@@ -10,6 +10,8 @@ import UpdateProfileDialog from "./UpdateProfileDialog";
 import { useSelector } from "react-redux";
 import useGetAppliedJobs from "@/hooks/useGetAppliedJobs";
 import Fireworks from "react-canvas-confetti/dist/presets/fireworks";
+import { useNavigate } from "react-router-dom"; // ✅ Add this line
+
 
 const isResume = true;
 
@@ -17,6 +19,7 @@ const Profile = () => {
   useGetAppliedJobs();
   const [open, setOpen] = useState(false);
   const { user } = useSelector((store) => store.auth);
+  const navigate = useNavigate();
 
   return (
     <div className="bg-black">
@@ -77,6 +80,15 @@ const Profile = () => {
             <span>NA</span>
           )}
         </div>
+        <div className="mt-4">
+        <Button
+            onClick={() => navigate("/analyze")} // ✅ Navigates to /analyze
+            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+          >
+            Analyzer
+          </Button>
+        </div>
+
       </div>
       <div className="max-w-5xl mt-6 w-[220%] mx-auto rounded-2xl p-8">
         <h1 className="font-bold text-4xl my-5 text-gray-200 text-center">Applied Jobs</h1>
