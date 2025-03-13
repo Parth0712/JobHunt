@@ -156,8 +156,7 @@ export const resetPassword = async (req, res) => {
 export const updateProfile = async (req, res) => {
     try {
         const { fullname, email, phoneNumber, bio, skills } = req.body;
-        const file = req.file;
-        const userId = req.id; // middleware authentication
+        const userId = req.id; // Middleware authentication
         let user = await User.findById(userId);
 
         if (!user) return res.status(400).json({ message: "User not found.", success: false });
@@ -166,22 +165,43 @@ export const updateProfile = async (req, res) => {
         if (email) user.email = email;
         if (phoneNumber) user.phoneNumber = phoneNumber;
         if (bio) user.profile.bio = bio;
-        if (skills) user.profile.skills = skills.split(",");
+        if (skills) user.profile.skills = Array.isArray(skills) ? skills : skills.split(",");
 
-        if (file) {
-            const fileUri = getDataUri(file);
-            const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
+        // ✅ Handle Profile Photo Upload
+        if (req.files?.profilePhoto) {
+            const fileUri = getDataUri(req.files.profilePhoto[0]);
+            const cloudResponse = await cloudinary.uploader.upload(fileUri.content, {
+                folder: "profilePhotos",
+                public_id: `profile_${userId}`,
+                access_mode: "public"
+            });
             user.profile.profilePhoto = cloudResponse.secure_url;
+        }
+
+        // ✅ Handle Resume Upload (Now Uploads to Cloudinary as PDF)
+        if (req.files?.resume) {
+            const fileUri = getDataUri(req.files.resume[0]);
+            const cloudResponse = await cloudinary.uploader.upload(fileUri.content, {
+                resource_type: "raw", // ✅ Allows PDFs
+                folder: "resumes",
+                public_id: `resume_${userId}`, // ✅ Unique name for each user
+                access_mode: "public" // ✅ Publicly accessible
+            });
+
+            user.profile.resume = cloudResponse.secure_url; // ✅ Store URL in DB
+            user.profile.resumeOriginalName = req.files.resume[0].originalname;
         }
 
         await user.save();
 
         return res.status(200).json({ message: "Profile updated successfully.", success: true, user });
     } catch (error) {
-        console.error(error);
+        console.error("Error in updateProfile:", error);
         res.status(500).json({ message: "Server error", success: false });
     }
 };
+
+
 
 // 🔹 **Logout**
 export const logout = async (req, res) => {

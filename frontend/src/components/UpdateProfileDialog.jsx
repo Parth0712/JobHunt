@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import {
   Dialog,
   DialogClose,
@@ -16,20 +16,24 @@ import axios from "axios";
 import { USER_API_END_POINT } from "@/utils/constant";
 import { setUser } from "@/redux/authSlice";
 import { toast } from "sonner";
+import { Avatar, AvatarImage } from "./ui/avatar";
 
 const UpdateProfileDialog = ({ open, setOpen }) => {
   const [loading, setLoading] = useState(false);
   const { user } = useSelector((store) => store.auth);
+  const dispatch = useDispatch();
 
   const [input, setInput] = useState({
     fullname: user?.fullname || "",
     email: user?.email || "",
     phoneNumber: user?.phoneNumber || "",
     bio: user?.profile?.bio || "",
-    skills: user?.profile?.skills?.map((skill) => skill) || "",
-    file: user?.profile?.resume || "",
+    skills: user?.profile?.skills?.join(", ") || "",
+    resume: user?.profile?.resumeOriginalName || "",
+    profilePhoto: user?.profile?.profilePhoto || "", // Existing profile photo
   });
-  const dispatch = useDispatch();
+
+  const [profileImage, setProfileImage] = useState(null);
 
   const changeEventHandler = (e) => {
     setInput({ ...input, [e.target.name]: e.target.value });
@@ -37,7 +41,16 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
 
   const fileChangeHandler = (e) => {
     const file = e.target.files?.[0];
-    setInput({ ...input, file });
+    if (file) {
+      setInput({ ...input, resume: file });
+    }
+  };
+
+  const profileImageChangeHandler = (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setProfileImage(file);
+    }
   };
 
   const submitHandler = async (e) => {
@@ -48,9 +61,15 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
     formData.append("phoneNumber", input.phoneNumber);
     formData.append("bio", input.bio);
     formData.append("skills", input.skills);
-    if (input.file) {
-      formData.append("file", input.file);
+
+    if (typeof input.resume !== "string") {
+      formData.append("resume", input.resume);
     }
+
+    if (profileImage) {
+      formData.append("profilePhoto", profileImage);
+    }
+
     try {
       setLoading(true);
       const res = await axios.post(
@@ -63,126 +82,73 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
           withCredentials: true,
         }
       );
+
       if (res.data.success) {
         dispatch(setUser(res.data.user));
         toast.success(res.data.message);
       }
     } catch (error) {
-      console.log(error);
-      toast.error(error.response.data.message);
+      console.error(error);
+      toast.error(error.response?.data?.message || "Something went wrong.");
     } finally {
       setLoading(false);
     }
+
     setOpen(false);
-    console.log(input);
   };
 
   return (
-    <div>
-      <Dialog open={open}>
-        <DialogContent
-          className="sm:max-w-[425px] bg-slate-900 text-gray-300"
-          onInteractOutside={() => setOpen(false)}
-        >
-          <DialogHeader>
-            <DialogTitle>Update Profile</DialogTitle>
-            <X className="absolute z-10 top-2 right-2 bg-gray-900 cursor-pointer" onClick={() => setOpen(false)} />
-          </DialogHeader>
-          <form onSubmit={submitHandler}>
-            <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-4 items-center gap-4 ">
-                <Label htmlFor="name" className="text-right">
-                  Name
-                </Label>
-                <Input
-                  id="name"
-                  name="name"
-                  type="text"
-                  value={input.fullname}
-                  onChange={changeEventHandler}
-                  className="col-span-3 bg-transparent"
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="email" className="text-right">
-                  Email
-                </Label>
-                <Input
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={input.email}
-                  onChange={changeEventHandler}
-                  className="col-span-3 bg-transparent"
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="number" className="text-right">
-                  Number
-                </Label>
-                <Input
-                  id="number"
-                  name="number"
-                  value={input.phoneNumber}
-                  onChange={changeEventHandler}
-                  className="col-span-3 bg-transparent"
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="bio" className="text-right">
-                  Bio
-                </Label>
-                <Input
-                  id="bio"
-                  name="bio"
-                  value={input.bio}
-                  onChange={changeEventHandler}
-                  className="col-span-3 bg-transparent"
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="skills" className="text-right">
-                  Skills
-                </Label>
-                <Input
-                  id="skills"
-                  name="skills"
-                  value={input.skills}
-                  onChange={changeEventHandler}
-                  className="col-span-3 bg-transparent"
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="file" className="text-right">
-                  Resume
-                </Label>
-                <Input
-                  className="col-span-3 bg-transparent text-gray-200"
-                  id="file"
-                  name="file"
-                  type="file"
-                  accept="application/pdf"
-                  onChange={fileChangeHandler}
-                />
-              </div>
+    <Dialog open={open}>
+      <DialogContent className="sm:max-w-[425px] bg-slate-900 text-gray-300">
+        <DialogHeader>
+          <DialogTitle>Update Profile</DialogTitle>
+          <X className="absolute top-2 right-2 bg-gray-900 cursor-pointer" onClick={() => setOpen(false)} />
+        </DialogHeader>
+        <form onSubmit={submitHandler}>
+          <div className="grid gap-4 py-4">
+            
+            {/* Profile Image Preview */}
+            <div className="flex justify-center">
+              <Avatar className="h-24 w-24 bg-white">
+                <AvatarImage src={profileImage ? URL.createObjectURL(profileImage) : user?.profile?.profilePhoto} alt="profile" />
+              </Avatar>
             </div>
+
+            {/* Profile Image Upload */}
+            <Label>Profile Image</Label>
+            <Input type="file" accept="image/*" onChange={profileImageChangeHandler} />
+
+            <Label>Name</Label>
+            <Input name="fullname" type="text" value={input.fullname} onChange={changeEventHandler} />
+
+            <Label>Email</Label>
+            <Input name="email" type="email" value={input.email} onChange={changeEventHandler} />
+
+            <Label>Phone Number</Label>
+            <Input name="phoneNumber" type="text" value={input.phoneNumber} onChange={changeEventHandler} />
+
+            <Label>Bio</Label>
+            <Input name="bio" type="text" value={input.bio} onChange={changeEventHandler} />
+
+            <Label>Skills</Label>
+            <Input name="skills" type="text" value={input.skills} onChange={changeEventHandler} />
+
+            <Label>Resume</Label>
+            <Input type="file" accept="application/pdf" onChange={fileChangeHandler} />
+
             <DialogFooter>
               {loading ? (
-                <Button className="w-full my-40 bg-black hover:bg-gray-800">
-                  {" "}
-                  <Loader2 className="mr-2 h-4 w-4  animate-spin" /> Please wait{" "}
+                <Button disabled>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please wait
                 </Button>
               ) : (
-                <Button type="submit" className="w-full my-4 bg-black hover:bg-gray-800">
-                  Update
-                </Button>
+                <Button type="submit">Update</Button>
               )}
-              
             </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
-    </div>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 };
 

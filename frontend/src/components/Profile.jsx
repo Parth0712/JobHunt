@@ -65,21 +65,25 @@ const Profile = () => {
             )}
           </div>
         </div>
+        {/* Resume Section */}
         <div className="grid w-full max-w-sm items-center gap-1.5 text-gray-200">
-          <Label className="text-md font-bold">Resume</Label>
-          {isResume ? (
-            <a
-              target="blank"
-              href={`http://localhost:5173/resume/${user?._id}`}
-              // href={user?.profile?.resume}
-              className="text-blue-500 w-full hover:underline cursor-pointer"
-            >
-              {user?.profile?.resumeOriginalName}
-            </a>
-          ) : (
-            <span>NA</span>
-          )}
-        </div>
+  <Label className="text-md font-bold">Resume</Label>
+  {user?.profile?.resume ? (
+    <a
+      target="_blank"
+      rel="noopener noreferrer"
+      href={user.profile.resume} // ✅ Use Cloudinary URL
+      className="text-blue-500 w-full hover:underline cursor-pointer"
+    >
+      {user?.profile?.resumeOriginalName || "View Resume"}
+    </a>
+  ) : (
+    <span>NA</span>
+  )}
+</div>
+
+
+
         <div className="mt-4">
         <Button
             onClick={() => navigate("/analyze")} // ✅ Navigates to /analyze
