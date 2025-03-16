@@ -6,7 +6,9 @@ import {
     forgotPassword, 
     resetPassword, 
     logout, 
-    updateProfile 
+    updateProfile,
+    getResume
+    
 } from "../controllers/user.controller.js";
 import isAuthenticated from "../middlewares/isAuthenticated.js";
 import { upload } from "../middlewares/mutler.js";
@@ -26,5 +28,8 @@ router.post("/reset-password", resetPassword); // Reset password using OTP
 
 // 🔹 **Profile Update (Protected Route)**
 router.post("/profile/update", isAuthenticated, upload, updateProfile);
+router.get("/resume/:userId", getResume); // ✅ Fetch Resume API
+
+
 
 export default router;

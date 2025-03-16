@@ -70,13 +70,13 @@ const Profile = () => {
   <Label className="text-md font-bold">Resume</Label>
   {user?.profile?.resume ? (
     <a
-      target="_blank"
-      rel="noopener noreferrer"
-      href={user.profile.resume} // ✅ Use Cloudinary URL
-      className="text-blue-500 w-full hover:underline cursor-pointer"
-    >
-      {user?.profile?.resumeOriginalName || "View Resume"}
-    </a>
+    target="_blank"
+    rel="noopener noreferrer"
+    href={`http://localhost:8000/api/v1/user/resume/${user?._id}`} // ✅ Fetch from API
+    className="text-blue-500 w-full hover:underline cursor-pointer"
+  >
+    {user?.profile?.resumeOriginalName || "View Resume"}
+  </a>
   ) : (
     <span>NA</span>
   )}

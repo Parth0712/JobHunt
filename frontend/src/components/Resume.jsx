@@ -15,7 +15,10 @@ const Resume = () => {
     );
   }
 
-  const pdfSrc = base64String ? `data:application/pdf;base64,${base64String}#zoom=100` : null;
+  const pdfSrc = user?.profile?.resume
+  ? `http://localhost:8000/api/v1/user/resume/${userId}` // ✅ Fetch from API
+  : null;
+
 
   return (
     <div style={{ position: "fixed", top: 0, left: 0, width: "100%", height: "100%", overflow: "hidden" }}>

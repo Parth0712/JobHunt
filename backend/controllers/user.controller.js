@@ -178,21 +178,22 @@ export const updateProfile = async (req, res) => {
             user.profile.profilePhoto = cloudResponse.secure_url;
         }
 
-        // ✅ Handle Resume Upload (Now Uploads to Cloudinary as PDF)
-        if (req.files?.resume) {
-            const fileUri = getDataUri(req.files.resume[0]);
-            const cloudResponse = await cloudinary.uploader.upload(fileUri.content, {
-                resource_type: "raw", // ✅ Allows PDFs
-                folder: "resumes",
-                public_id: `resume_${userId}`, // ✅ Unique name for each user
-                access_mode: "public" // ✅ Publicly accessible
-            });
+      // ✅ Store Resume as Buffer in MongoDB
+if (req.files?.resume) {
+    user.profile.resume = req.files.resume[0].buffer;  // Store binary data
+    user.profile.resumeOriginalName = req.files.resume[0].originalname;
+}
 
-            user.profile.resume = cloudResponse.secure_url; // ✅ Store URL in DB
-            user.profile.resumeOriginalName = req.files.resume[0].originalname;
-        }
 
         await user.save();
+        user = {
+            _id: user._id,
+            fullname: user.fullname,
+            email: user.email,
+            phoneNumber: user.phoneNumber,
+            role: user.role,
+            profile: user.profile
+        }
 
         return res.status(200).json({ message: "Profile updated successfully.", success: true, user });
     } catch (error) {
@@ -200,6 +201,25 @@ export const updateProfile = async (req, res) => {
         res.status(500).json({ message: "Server error", success: false });
     }
 };
+
+export const getResume = async (req, res) => {
+    try {
+        const user = await User.findById(req.params.userId);
+        if (!user || !user.profile.resume) {
+            return res.status(404).json({ message: "Resume not found" });
+        }
+
+        res.setHeader("Content-Type", "application/pdf");
+        res.setHeader("Content-Disposition", `inline; filename="${user.profile.resumeOriginalName}"`);
+
+        res.send(user.profile.resume); // ✅ Send binary data
+    } catch (error) {
+        console.error("Error fetching resume:", error);
+        res.status(500).json({ message: "Server error" });
+    }
+};
+
+
 
 
 

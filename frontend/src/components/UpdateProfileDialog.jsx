@@ -62,9 +62,10 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
     formData.append("bio", input.bio);
     formData.append("skills", input.skills);
 
-    if (typeof input.resume !== "string") {
-      formData.append("resume", input.resume);
+    if (input.resume instanceof File) {
+      formData.append("resume", input.resume); // ✅ Ensure only a File is sent
     }
+    
 
     if (profileImage) {
       formData.append("profilePhoto", profileImage);
