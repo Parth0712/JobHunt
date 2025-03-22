@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button } from "../ui/button";
 import { Avatar, AvatarImage } from "../ui/avatar";
-import { FolderOpenDotIcon, Camera, LogOut, User2 } from "lucide-react";
+import { FolderOpenDotIcon, Calendar , LogOut, User2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
@@ -137,7 +137,7 @@ const Navbar = () => {
                     ) : (
                       <>
                         <div className="flex w-fit items-center gap-2 cursor-pointer">
-                          <Camera />
+                          <Calendar />
                           <Button variant="link" className="text-gray-300">
                             <Link to="/admin/schedule-meeting">Schedule Meeting</Link>
                           </Button>

@@ -3,6 +3,7 @@ import getDataUri from "../utils/datauri.js";
 import cloudinary from "../utils/cloudinary.js";
 import { getAccessToken } from "../utils/accessToken.js"
 import axios from "axios";
+import sendMeetingInfo from "../utils/sendMeetingInfo.js";
 
 export const registerCompany = async (req, res) => {
     try {
@@ -128,7 +129,7 @@ export const scheduleMeeting = async (req, res) => {
     try {
         const token = await getAccessToken();
 
-        const { topic, agenda, start_time, duration } = req.body; 
+        const { topic, agenda, start_time, duration, jobId } = req.body;
         
         const meetingData = {
             topic: topic || 'Interview',
@@ -152,9 +153,12 @@ export const scheduleMeeting = async (req, res) => {
                 'Content-Type': 'application/json',
             },
         });
+        
+
+        await sendMeetingInfo(jobId,await response.data.id, response.data.password);
 
         console.log(response.data);
-        res.json(response.data);
+        res.status(200).json(response.data);
 
     } catch (error) {
         console.log(error);
