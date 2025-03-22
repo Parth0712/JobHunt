@@ -13,6 +13,8 @@ import { setSingleJob } from '@/redux/jobSlice';
 const AdminJobsTable = () => { 
     const dispatch = useDispatch();
     const { allAdminJobs, searchJobByText } = useSelector(store => store.job);
+    console.log(allAdminJobs);
+    
 
     const [filterJobs, setFilterJobs] = useState(allAdminJobs);
     const navigate = useNavigate();

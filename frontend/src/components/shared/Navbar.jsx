@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button } from "../ui/button";
 import { Avatar, AvatarImage } from "../ui/avatar";
-import { FolderOpenDotIcon, LogOut, User2 } from "lucide-react";
+import { FolderOpenDotIcon, Camera, LogOut, User2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
@@ -85,6 +85,7 @@ const Navbar = () => {
               </Link> */}
             </div>
           ) : (
+
             <Popover open={open} onOpenChange={setOpen}>
               <PopoverTrigger asChild>
                 <Avatar
@@ -118,7 +119,7 @@ const Navbar = () => {
                     </div>
                   </div>
                   <div className="flex flex-col my-2 text-gray-300">
-                    {user && user.role === "student" && (
+                    {user && user.role === "student" ? (
                       <>
                         <div className="flex w-fit items-center gap-2 cursor-pointer">
                           <User2 />
@@ -130,6 +131,15 @@ const Navbar = () => {
                           <FolderOpenDotIcon />
                           <Button variant="link" className="text-gray-300">
                             <Link to="/saveLater">Saved Jobs</Link>
+                          </Button>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex w-fit items-center gap-2 cursor-pointer">
+                          <Camera />
+                          <Button variant="link" className="text-gray-300">
+                            <Link to="/admin/schedule-meeting">Schedule Meeting</Link>
                           </Button>
                         </div>
                       </>

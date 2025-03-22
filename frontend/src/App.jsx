@@ -17,6 +17,7 @@ import SaveLater from './components/SaveLater'
 import JobSetup from './components/admin/JobSetup'
 import { Jobs } from './components/Jobs'
 import Analyzer from "./components/Analyzer";
+import ScheduleMeeting from './components/admin/scheduleMeeting'
 
 
 const appRouter = createBrowserRouter([
@@ -90,6 +91,11 @@ const appRouter = createBrowserRouter([
   {
     path:"/admin/jobs/:id/applicants",
     element:<ProtectedRoute><Applicants/></ProtectedRoute> 
+  },
+  {
+    path:"/admin/schedule-meeting",
+    element:<ProtectedRoute><ScheduleMeeting/></ProtectedRoute> 
+    // element:
   },
 
 ])

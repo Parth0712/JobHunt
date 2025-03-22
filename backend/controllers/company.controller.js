@@ -1,6 +1,8 @@
 import { Company } from "../models/company.model.js";
 import getDataUri from "../utils/datauri.js";
 import cloudinary from "../utils/cloudinary.js";
+import { getAccessToken } from "../utils/accessToken.js"
+import axios from "axios";
 
 export const registerCompany = async (req, res) => {
     try {
@@ -120,4 +122,47 @@ export const deleteCompanyById = async (req, res) => {
     } catch (error) {
         console.log(error);
     }
+}
+
+export const scheduleMeeting = async (req, res) => {
+    try {
+        const token = await getAccessToken();
+
+        const { topic, agenda, start_time, duration } = req.body; 
+        
+        const meetingData = {
+            topic: topic || 'Interview',
+            agenda: agenda || "Meeting",
+            type: 2, // Scheduled meeting
+            start_time: start_time || new Date().toISOString,
+            duration: duration || 60,
+            timezone: 'Asia/Kolkata',
+            pre_schedule: true,
+            settings: {
+                join_before_host: true,
+                // waiting_room: true
+            }
+        };
+
+        // host key: 477885
+
+        const response = await axios.post('https://api.zoom.us/v2/users/me/meetings', meetingData, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'application/json',
+            },
+        });
+
+        console.log(response.data);
+        res.json(response.data);
+
+    } catch (error) {
+        console.log(error);
+        res.json({
+            succees: false,
+            message: "error occured!!!!"
+        })
+        
+    }
+
 }
