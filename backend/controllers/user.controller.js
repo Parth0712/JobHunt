@@ -34,7 +34,7 @@ export const register = async (req, res) => {
             cloudResponse = await cloudinary.uploader.upload(fileUri.content);
         }
 
-        await User.create({
+        const newUser = await User.create({
             fullname,
             email,
             phoneNumber,
@@ -50,7 +50,7 @@ export const register = async (req, res) => {
 
         await sendOTPEmail(email, otp); // Send OTP
 
-        return res.status(201).json({ message: "OTP sent to your email.", success: true });
+        return res.status(201).json({ message: "OTP sent to your email.", success: true, user: newUser });
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: "Server error", success: false });
@@ -79,6 +79,9 @@ export const verifyOTP = async (req, res) => {
         res.status(500).json({ message: "Server error", success: false });
     }
 };
+
+
+  
 
 // 🔹 **Login**
 export const login = async (req, res) => {

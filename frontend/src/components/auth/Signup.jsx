@@ -62,7 +62,8 @@ const Signup = () => {
     formData.append("phoneNumber", input.phoneNumber);
     formData.append("password", input.password);
     formData.append("role", input.role);
-    formData.append("file", input.file);
+    formData.append("profilePhoto", input.file);
+
 
     try {
       dispatch(setLoading(true));
