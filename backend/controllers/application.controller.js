@@ -1,5 +1,7 @@
 import { Application } from "../models/application.model.js";
 import { Job } from "../models/job.model.js";
+import { getAccessToken } from "../utils/accessToken.js"
+import axios from "axios";
 
 export const applyJob = async (req, res) => {
     try {
@@ -127,4 +129,45 @@ export const updateStatus = async (req,res) => {
     } catch (error) {
         console.log(error);
     }
+}
+
+export const scheduleMeeting = async (req, res) => {
+    try {
+        const token = await getAccessToken();
+
+        const { topic, agenda, start_time, duration } = req.body; 
+        
+        const meetingData = {
+            topic: topic || 'Interview',
+            agenda: agenda || "Meeting",
+            type: 2, // Scheduled meeting
+            start_time: start_time || new Date().toISOString,
+            duration: duration || 60,
+            timezone: 'Asia/Kolkata',
+            pre_schedule: true,
+            settings: {
+                join_before_host: false,
+                waiting_room: true
+            }
+        };
+
+        const response = await axios.post('https://api.zoom.us/v2/users/me/meetings', meetingData, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'application/json',
+            },
+        });
+
+        console.log(response.data);
+        res.json(response.data);
+
+    } catch (error) {
+        console.log(error);
+        res.json({
+            succees: false,
+            message: "error occured!!!!"
+        })
+        
+    }
+
 }
