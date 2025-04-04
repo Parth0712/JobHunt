@@ -10,6 +10,7 @@ import { USER_API_END_POINT } from "@/utils/constant";
 import { setUser } from "@/redux/authSlice";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
+import Logo from "@/assets/Logo.png";
 
 const Navbar = () => {
   const { user } = useSelector((store) => store.auth);
@@ -45,7 +46,8 @@ const Navbar = () => {
             {/* <h1 className="text-white text-2xl font-bold">
               Job<span className="text-[#F83002]">Portal</span>
             </h1> */}
-            <img src="../../src/assets/Logo.png" alt="logo" />
+
+            <img src={Logo} alt="logo" />
           </div>
         </motion.div>
         <div className="flex items-center gap-8">
@@ -76,7 +78,12 @@ const Navbar = () => {
           {!user ? (
             <div className="flex items-center">
               <Link to="/login">
-                <Button variant="outline" className="bg-transparent text-white rounded-full p-5">Login</Button>
+                <Button
+                  variant="outline"
+                  className="bg-transparent text-white rounded-full p-5"
+                >
+                  Login
+                </Button>
               </Link>
               {/* <Link to="/signup">
                 <Button className="bg-[#F83002] hover:bg-[#DF9755]">

@@ -54,13 +54,6 @@ const SaveLater = () => {
                       ? "Today"
                       : `${daysAgoFunction(job?.createdAt)} days ago`}
                   </p>
-                  <Button
-                    variant="outline"
-                    className="rounded-full"
-                    size="icon"
-                  >
-                    <Bookmark />
-                  </Button>
                 </div>
                 <div className="flex items-center gap-2 my-2">
                   <Button className="p-6" variant="outline" size="icon">
@@ -77,13 +70,13 @@ const SaveLater = () => {
                 </div>
                 <div>
                   <h1 className="font-bold text-lg my-2 text-gray-950">{job?.title}</h1>
-                  <p className="text-sm text-gray-800">{job?.description}</p>
+                  <p className="text-sm text-gray-800 truncate">{job?.description}</p>
                 </div>
                 <div className="flex items-center gap-2 mt-4">
-                  <Badge className={"text-orange-500 font-bold"} variant="ghost">
+                  <Badge className={"text-[#EB5A3C] font-bold"} variant="ghost">
                     {job?.position} Positions
                   </Badge>
-                  <Badge className={"text-red-400 font-bold"} variant="ghost">
+                  <Badge className={"text-[#DF9755] font-bold"} variant="ghost">
                     {job?.jobType}
                   </Badge>
                   <Badge className={"text-indigo-900 font-bold"} variant="ghost">
@@ -91,8 +84,8 @@ const SaveLater = () => {
                   </Badge>
                 </div>
                 <div className="flex items-center gap-4 mt-4">
-                  <Button className="bg-transparent text-gray-100" onClick={() => navigate(`/description/${job?._id}`)}>Details</Button>
-                  <Button className="bg-red-500" onClick={() => removeJob(job._id)}>
+                  <Button className="bg-gray-800 text-gray-100" onClick={() => navigate(`/description/${job?._id}`)}>Details</Button>
+                  <Button className="bg-red-600" onClick={() => removeJob(job._id)}>
                     Remove
                   </Button>
                 </div>

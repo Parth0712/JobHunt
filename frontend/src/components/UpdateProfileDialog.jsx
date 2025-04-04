@@ -168,12 +168,12 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
             </div>
             <DialogFooter>
               {loading ? (
-                <Button className="w-full my-40 bg-black hover:bg-gray-800">
+                <Button className="w-full bg-black hover:bg-gray-800">
                   {" "}
-                  <Loader2 className="mr-2 h-4 w-4  animate-spin" /> Please wait{" "}
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please wait{" "}
                 </Button>
               ) : (
-                <Button type="submit" className="w-full my-4 bg-black hover:bg-gray-800">
+                <Button type="submit" className="w-full  bg-black hover:bg-gray-800">
                   Update
                 </Button>
               )}
