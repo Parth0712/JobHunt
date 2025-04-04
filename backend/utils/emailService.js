@@ -56,3 +56,41 @@ export const sendOTPEmail = async (email, otp) => {
         console.error("Error sending OTP email:", error);
     }
 };
+
+export const sendMeetingEmail = async (topic, agenda, date, time, duration, password, meetingUrl, email) => {
+    try {
+        const htmlContent = `
+        <h1 style="color: #ff4500; text-align: center">JobHunt</h1>
+    <div style="background-color: #ffffff; padding: 20px; 
+    border-radius: 10px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); max-width: 600px; margin: auto;">
+        <h2 style="color: #ff4500; text-align: center;">Meeting Invitation</h2>
+        <p><strong>Topic:</strong> ${topic}</p>
+        <p><strong>Agenda:</strong> ${agenda}</p>
+        <p><strong>Date:</strong> ${date}</p>
+        <p><strong>Time:</strong> ${time}</p>
+        <p><strong>Duration:</strong> ${duration} minutes</p>
+        <p><strong>Password:</strong> ${password}</p>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="${meetingUrl}" style="display: inline-block; 
+            padding: 10px 20px; font-size: 16px; color: #ffffff; 
+            background-color: #ff4500; text-decoration: none; border-radius: 5px;">
+            Join Meeting
+            </a>
+        </div>
+    </div>
+
+        `
+
+        await transporter.sendMail({
+            from: `"JobHunt" <jobhunt918@gmail.com>`,
+            to: email,
+            subject: "Meeting Invitation - JobHunt",
+            html: htmlContent,
+        });
+
+        console.log("Invitation email sent successfully!");
+    } catch (error) {
+        console.error("Error sending OTP email:", error);
+    }
+};
+

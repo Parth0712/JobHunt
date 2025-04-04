@@ -155,13 +155,23 @@ export const scheduleMeeting = async (req, res) => {
     try {
         const token = await getAccessToken();
 
-        const { topic, agenda, start_time, duration, jobId } = req.body;
+        const userId = req._id;
+        console.log("userId : ", req._id);
+
+        console.log(req.body);
+        
+        
+
+        const { topic, agenda, start_time_date, duration, jobId } = req.body[1];
+
+        console.log(req.body[0]);
+        
         
         const meetingData = {
             topic: topic || 'Interview',
             agenda: agenda || "Meeting",
             type: 2, // Scheduled meeting
-            start_time: start_time || new Date().toISOString,
+            start_time: start_time_date || new Date().toISOString,
             duration: duration || 60,
             timezone: 'Asia/Kolkata',
             pre_schedule: true,
@@ -170,6 +180,15 @@ export const scheduleMeeting = async (req, res) => {
                 // waiting_room: true
             }
         };
+
+        const recruiter = await User.findById(req.body[0]);
+
+        console.log(recruiter.email);
+        
+
+        // console.log(meetingData);
+        
+        
 
         // host key: 477885
 
@@ -181,9 +200,9 @@ export const scheduleMeeting = async (req, res) => {
         });
         
 
-        await sendMeetingInfo(jobId,await response.data.id, response.data.password);
+        await sendMeetingInfo(jobId, recruiter.email, meetingData ,await response.data.id, response.data.password);
 
-        console.log(response.data);
+        // console.log(response.data);
         res.status(200).json(response.data);
 
     } catch (error) {

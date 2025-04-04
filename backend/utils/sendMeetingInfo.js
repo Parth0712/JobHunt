@@ -1,7 +1,8 @@
 import { Job } from "../models/job.model.js";
 import { User } from "../models/user.model.js";
+import { sendMeetingEmail } from "./emailService.js";
 
-const sendMeetingInfo = async (jobId, meetingId, password) => {
+const sendMeetingInfo = async (jobId, recruiter, meetingData, meetingId, password) => {
     const job = await Job.findById(jobId).populate({
         path:"applications"
     });
@@ -18,16 +19,23 @@ const sendMeetingInfo = async (jobId, meetingId, password) => {
 
     const user = await User.find({_id: {$in: applicants}})
     
-    let emails = [];
+    let emails = [recruiter];
 
     user.map((item) => {
         emails.push(item.email);
     })
 
     console.log(emails);
-    console.log(url);
     
+
+    const dateTime = meetingData.start_time.toString().split("T")
     
+
+    emails.map((email) => {
+        sendMeetingEmail(meetingData.topic, meetingData.agenda, dateTime[0], dateTime[1], meetingData.duration, password, url, email)
+    })
+
+    // console.log(meetingData.topic, meetingData.agenda, dateTime[0], dateTime[1], meetingData.duration, password, url);
     
 }
 

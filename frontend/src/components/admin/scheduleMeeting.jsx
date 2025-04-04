@@ -23,6 +23,9 @@ const ScheduleMeeting = () => {
     jobId: "",
   });
 
+  const {user} = useSelector((store) => store.auth)
+  console.log(user._id);
+  
   const { allAdminJobs, setAllAdminJobs } = useSelector((store) => store.job);
   // const { jobs } = useSelector(store => store.job);
 
@@ -36,11 +39,12 @@ const ScheduleMeeting = () => {
 
   const submitHandler = async (e) => {
     e.preventDefault();
+    
     try {
       setLoading(true);
       const res = await axios.post(
-        `${COMPANY_API_END_POINT}/schedule-meeting`,
-        meeting,
+        `${COMPANY_API_END_POINT}/schedule-meeting`, [user._id,
+        meeting],
         {
           headers: {
             "Content-Type": "application/json",
