@@ -42,7 +42,7 @@ const CompanySetup = () => {
     formData.append("website", input.website);
     formData.append("location", input.location);
     if (input.file) {
-      formData.append("file", input.file);
+      formData.append("logo", input.file);
     }
     try {
       setLoading(true);
@@ -135,6 +135,7 @@ const CompanySetup = () => {
               <Label className="text-gray-200">Logo</Label>
               <Input
                 type="file"
+                name="logo"
                 accept="image/*"
                 onChange={changeFileHandler}
               />
