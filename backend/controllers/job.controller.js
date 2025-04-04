@@ -103,7 +103,7 @@ export const getAdminJobs = async (req, res) => {
 }
 
 export const updateJob = async (req, res) => {
-    try {
+    try { 
         const jobId = req.params.id;
         const { title, description, requirements, salary, location, jobType, experience, position } = req.body;
         console.log(jobId, title, description, requirements, salary, location, jobType, experience, position);

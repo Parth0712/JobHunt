@@ -4,6 +4,7 @@ import Signup from './components/auth/Signup'
 import Home from './components/Home'
 import Browse from './components/Browse'
 import Profile from './components/Profile'
+import Resume from './components/Resume'
 import JobDescription from './components/JobDescription'
 import Companies from './components/admin/Companies'
 import CompanyCreate from './components/admin/CompanyCreate'
@@ -15,6 +16,8 @@ import ProtectedRoute from './components/admin/ProtectedRoute'
 import SaveLater from './components/SaveLater'
 import JobSetup from './components/admin/JobSetup'
 import { Jobs } from './components/Jobs'
+import Analyzer from "./components/Analyzer";
+import ScheduleMeeting from './components/admin/scheduleMeeting'
 
 
 const appRouter = createBrowserRouter([
@@ -51,6 +54,15 @@ const appRouter = createBrowserRouter([
     path: "/profile",
     element: <Profile />
   },
+  {
+    path: "/resume/:id",
+    element: <Resume />
+  },
+
+  {
+    path: "/analyze", // New route for the Analyzer page
+    element: <Analyzer />,
+  },
   // admin ke liye yha se start hoga
   {
     path:"/admin/companies",
@@ -79,6 +91,11 @@ const appRouter = createBrowserRouter([
   {
     path:"/admin/jobs/:id/applicants",
     element:<ProtectedRoute><Applicants/></ProtectedRoute> 
+  },
+  {
+    path:"/admin/schedule-meeting",
+    element:<ProtectedRoute><ScheduleMeeting/></ProtectedRoute> 
+    // element:
   },
 
 ])

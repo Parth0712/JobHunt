@@ -1,6 +1,9 @@
 import { Company } from "../models/company.model.js";
 import getDataUri from "../utils/datauri.js";
 import cloudinary from "../utils/cloudinary.js";
+import { getAccessToken } from "../utils/accessToken.js"
+import axios from "axios";
+import sendMeetingInfo from "../utils/sendMeetingInfo.js";
 
 export const registerCompany = async (req, res) => {
     try {
@@ -72,14 +75,33 @@ export const getCompanyById = async (req, res) => {
 export const updateCompany = async (req, res) => {
     try {
         const { name, description, website, location } = req.body;
- 
-        const file = req.file;
-        // idhar cloudinary ayega
-        const fileUri = getDataUri(file);
-        const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
-        const logo = cloudResponse.secure_url;
-    
-        const updateData = { name, description, website, location, logo};
+        let profilePhotoUrl, resumeUrl, logoUrl;
+
+        // Checking if files are present
+        if (req.files) {
+            if (req.files.profilePhoto) {
+                const profilePhotoUri = getDataUri(req.files.profilePhoto[0]);
+                const profilePhotoUpload = await cloudinary.uploader.upload(profilePhotoUri.content);
+                profilePhotoUrl = profilePhotoUpload.secure_url;
+            }
+
+            if (req.files.resume) {
+                const resumeUri = getDataUri(req.files.resume[0]);
+                const resumeUpload = await cloudinary.uploader.upload(resumeUri.content);
+                resumeUrl = resumeUpload.secure_url;
+            }
+
+            if (req.files.logo) {
+                const logoUri = getDataUri(req.files.logo[0]);
+                const logoUpload = await cloudinary.uploader.upload(logoUri.content);
+                logoUrl = logoUpload.secure_url;
+            }
+        }
+
+        const updateData = { name, description, website, location };
+        if (profilePhotoUrl) updateData.profilePhoto = profilePhotoUrl;
+        if (resumeUrl) updateData.resume = resumeUrl;
+        if (logoUrl) updateData.logo = logoUrl;
 
         const company = await Company.findByIdAndUpdate(req.params.id, updateData, { new: true });
 
@@ -87,17 +109,24 @@ export const updateCompany = async (req, res) => {
             return res.status(404).json({
                 message: "Company not found.",
                 success: false
-            })
+            });
         }
+
         return res.status(200).json({
-            message:"Company information updated.",
-            success:true
-        })
+            message: "Company information updated successfully.",
+            success: true,
+            company
+        });
 
     } catch (error) {
-        console.log(error);
+        console.error(error);
+        res.status(500).json({
+            message: "Internal Server Error",
+            success: false
+        });
     }
-}
+};
+
 
 export const deleteCompanyById = async (req, res) => {
     try {
@@ -120,4 +149,50 @@ export const deleteCompanyById = async (req, res) => {
     } catch (error) {
         console.log(error);
     }
+}
+
+export const scheduleMeeting = async (req, res) => {
+    try {
+        const token = await getAccessToken();
+
+        const { topic, agenda, start_time, duration, jobId } = req.body;
+        
+        const meetingData = {
+            topic: topic || 'Interview',
+            agenda: agenda || "Meeting",
+            type: 2, // Scheduled meeting
+            start_time: start_time || new Date().toISOString,
+            duration: duration || 60,
+            timezone: 'Asia/Kolkata',
+            pre_schedule: true,
+            settings: {
+                join_before_host: true,
+                // waiting_room: true
+            }
+        };
+
+        // host key: 477885
+
+        const response = await axios.post('https://api.zoom.us/v2/users/me/meetings', meetingData, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'application/json',
+            },
+        });
+        
+
+        await sendMeetingInfo(jobId,await response.data.id, response.data.password);
+
+        console.log(response.data);
+        res.status(200).json(response.data);
+
+    } catch (error) {
+        console.log(error);
+        res.json({
+            succees: false,
+            message: "error occured!!!!"
+        })
+        
+    }
+
 }

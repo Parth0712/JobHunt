@@ -76,7 +76,7 @@ const Job = ({ job }) => {
       </div>
 
       <div>
-        <h1 className="font-bold text-xl mt-5 text-slate-950">{job?.title}</h1>
+        <h1 className="font-bold text-xl mt-5 text-slate-950 truncate">{job?.title}</h1>
         <p className="text-md font-bold text-slate-900 truncate">
           {job?.requirements}
         </p>
