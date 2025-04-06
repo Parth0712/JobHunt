@@ -27,7 +27,7 @@ export const register = async (req, res) => {
         const otp = generateOTP();
         const otpExpiry = new Date(Date.now() + 10 * 60 * 1000); // 10 min expiry
 
-        const file = req.file;
+        const file = req.files?.profilePhoto?.[0];
         let cloudResponse;
         if (file) {
             const fileUri = getDataUri(file);
